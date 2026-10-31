@@ -1,0 +1,32 @@
+# Submodules of both clients, with their paths rewritten for this combined layout.
+# Git only reads .gitmodules from the repository root, so the per-client files at
+# android/.gitmodules and windows/.gitmodules are kept untouched (they belong to the
+# upstream trees and would otherwise conflict on `git subtree pull`) but are inert here.
+
+[submodule "android/ics-openvpn"]
+	path = android/ics-openvpn
+	url = https://codeberg.org/eduVPN/ics-openvpn
+[submodule "android/common/libs/eduvpn-common"]
+	path = android/common/libs/eduvpn-common
+	url = https://github.com/eduvpn/eduvpn-common
+[submodule "android/wireguard"]
+	path = android/wireguard
+	url = https://codeberg.org/eduVPN/wireguard-android
+
+[submodule "windows/openvpn"]
+	path = windows/openvpn
+	url = https://codeberg.org/Amebis/OpenVPN.git
+	branch = release/2.5
+[submodule "windows/WinStd"]
+	path = windows/WinStd
+	url = https://codeberg.org/Amebis/WinStd.git
+[submodule "windows/wireguard-windows"]
+	path = windows/wireguard-windows
+	url = https://codeberg.org/Amebis/wireguard-windows.git
+[submodule "windows/eduvpn-common"]
+	path = windows/eduvpn-common
+	url = https://codeberg.org/eduVPN/eduvpn-common.git
+	branch = main
+[submodule "windows/lxn-win"]
+	path = windows/lxn-win
+	url = https://codeberg.org/Amebis/lxn-win.git
