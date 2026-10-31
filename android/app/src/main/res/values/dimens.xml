@@ -1,0 +1,23 @@
+<resources>
+    <dimen name="actionbar_size">80dp</dimen>
+    <dimen name="actionbar_icon_size">40dp</dimen>
+
+    <dimen name="list_item_icon_width">48dp</dimen>
+    <dimen name="list_item_icon_height">32dp</dimen>
+
+    <dimen name="list_item_height">56dp</dimen>
+    <dimen name="organization_list_item_height">64dp</dimen>
+
+    <dimen name="custom_provider_text_size">20sp</dimen>
+    <dimen name="vpn_connection_fragment_padding">16dp</dimen>
+    <dimen name="connection_status_details_row_height">32dp</dimen>
+    <dimen name="connection_info_notifications_switcher_height">32dp</dimen>
+    <dimen name="connection_info_top_container_width">120dp</dimen>
+    <dimen name="connection_info_bottom_container_width">80dp</dimen>
+    <dimen name="error_dialog_radius">4dp</dimen>
+    <dimen name="button_margin_bottom">12dp</dimen>
+    <dimen name="swipe_to_delete_margin">16dp</dimen>
+    <dimen name="vpn_option_width">40dp</dimen>
+    <dimen name="vpn_option_label_size">15sp</dimen>
+    <dimen name="connect_header_icon_size">24dp</dimen>
+</resources>
