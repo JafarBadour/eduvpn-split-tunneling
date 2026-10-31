@@ -27,6 +27,8 @@
     <color name="disabledColor">#808080</color>
     <color name="pressedColor">#FF5722</color>
     <color name="backgroundColor">#000000</color>
+    <!-- Lifted off the black background so the raised sheets still read as raised. -->
+    <color name="panelBackgroundColor">#1A1A1A</color>
     <color name="backgroundPressedColor">#202020</color>
     <color name="hintColor">#C0C0C0</color>
     <color name="settingsDescriptionTextColor">#FFFFFF</color>

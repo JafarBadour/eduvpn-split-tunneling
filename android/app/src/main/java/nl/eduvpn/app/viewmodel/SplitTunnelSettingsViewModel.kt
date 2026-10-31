@@ -32,6 +32,7 @@ import nl.eduvpn.app.entity.Instance
 import nl.eduvpn.app.entity.SplitTunnelAppMode
 import nl.eduvpn.app.entity.SplitTunnelDnsMode
 import nl.eduvpn.app.entity.SplitTunnelMode
+import nl.eduvpn.app.entity.SplitTunnelProblem
 import nl.eduvpn.app.entity.SplitTunnelSettings
 import nl.eduvpn.app.service.HistoryService
 import nl.eduvpn.app.service.PreferencesService
@@ -62,6 +63,9 @@ class SplitTunnelSettingsViewModel @Inject constructor(
     sealed class Action {
         /** The user enabled a non-OFF mode on a default-gateway server for the first time. */
         data class ConfirmPolicyWarning(val serverName: String) : Action()
+
+        /** The user pressed save on a combination which does not do what its labels say. */
+        data class Rejected(val problem: SplitTunnelProblem) : Action()
 
         /** Settings were saved while this very server is connected. */
         data object OfferReconnect : Action()
@@ -195,10 +199,20 @@ class SplitTunnelSettingsViewModel @Inject constructor(
         _settings.value = current.copy(apps = apps.distinct())
     }
 
-    /** Saves the settings of the selected server and tells the fragment what to show next. */
+    /**
+     * Saves the settings of the selected server and tells the fragment what to show next.
+     *
+     * A combination which would quietly do the opposite of what it says is refused rather than
+     * stored: the user would otherwise only find out by losing connectivity after reconnecting,
+     * with nothing on screen pointing at the cause.
+     */
     fun save() {
         val instance = _selectedServer.value ?: return
         val settings = _settings.value ?: return
+        settings.problem()?.let {
+            _action.value = Action.Rejected(it)
+            return
+        }
         splitTunnelRepository.save(instance.baseURI, settings)
         // Re-read so the screen shows exactly what was stored, including dropped entries.
         _settings.value = splitTunnelRepository.get(instance.baseURI)

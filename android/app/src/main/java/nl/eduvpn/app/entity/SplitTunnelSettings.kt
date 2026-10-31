@@ -72,6 +72,31 @@ enum class SplitTunnelDnsMode {
 }
 
 /**
+ * A combination of settings which does not do what its own labels promise.
+ *
+ * Both cases are reachable by picking a mode and then not filling in the list it refers to, which
+ * is an easy mistake to make because the two lists are independent of each other.
+ */
+enum class SplitTunnelProblem {
+    /**
+     * A network mode is selected but no network is listed.
+     *
+     * [SplitTunnelMode.INCLUDE_ONLY] then routes nothing into the tunnel, so every application on
+     * the VPN loses its connection entirely; [SplitTunnelMode.EXCLUDE] excludes nothing and is
+     * merely pointless.
+     */
+    NO_ROUTES,
+
+    /**
+     * [SplitTunnelAppMode.ONLY] is selected but no application is ticked.
+     *
+     * Both tunnel backends treat an empty allow-list as "no restriction", so the result is the
+     * exact opposite of the label: every application keeps using the VPN.
+     */
+    NO_APPS,
+}
+
+/**
  * Client-side split tunneling settings for a single server.
  *
  * These settings are stored per server (keyed by the server base URL) and are applied to every
@@ -115,6 +140,18 @@ data class SplitTunnelSettings(
 
     /** The configured routes, with invalid entries dropped. */
     fun parsedRoutes(): List<Cidr> = routes.mapNotNull(Cidr::parse)
+
+    /**
+     * Why this combination cannot do what it says, or `null` when it is usable.
+     *
+     * [SplitTunnelMode.OFF] with no applications is usable: it is the default, and it means
+     * "change nothing".
+     */
+    fun problem(): SplitTunnelProblem? = when {
+        mode != SplitTunnelMode.OFF && parsedRoutes().isEmpty() -> SplitTunnelProblem.NO_ROUTES
+        appMode == SplitTunnelAppMode.ONLY && apps.isEmpty() -> SplitTunnelProblem.NO_APPS
+        else -> null
+    }
 
     companion object {
         /**

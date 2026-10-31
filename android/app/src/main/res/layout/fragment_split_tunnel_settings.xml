@@ -66,7 +66,8 @@
                     android:id="@+id/server_spinner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="48dp" />
+                    android:minHeight="48dp"
+                    android:popupBackground="@color/panelBackgroundColor" />
 
                 <TextView
                     android:id="@+id/default_gateway_warning"
@@ -222,6 +223,11 @@
                     style="@style/SettingsLabelTitle"
                     android:text="@string/split_tunnel_apps_label" />
 
+                <TextView
+                    style="@style/ConnectionInfoValue"
+                    android:layout_width="match_parent"
+                    android:text="@string/split_tunnel_apps_hint" />
+
                 <RadioGroup
                     android:id="@+id/app_mode_group"
                     android:layout_width="match_parent"
@@ -268,6 +274,33 @@
                     android:layout_height="320dp"
                     android:layout_marginTop="4dp"
                     tools:itemCount="3" />
+
+                <View style="@style/SettingsSeparator" />
+
+                <TextView
+                    style="@style/SettingsLabelTitle"
+                    android:text="@string/split_tunnel_summary_title" />
+
+                <!--
+                     Reads the current mode and app mode back to the user in plain words, so a
+                     combination which carries no traffic is visible before saving rather than
+                     after reconnecting.
+                -->
+                <TextView
+                    android:id="@+id/summary"
+                    style="@style/ConnectionInfoValue"
+                    android:layout_width="match_parent"
+                    tools:text="Only the apps ticked below use the VPN. They reach only the networks listed under Networks — nothing else." />
+
+                <TextView
+                    android:id="@+id/problem"
+                    style="@style/ConnectionInfoValue"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/warningTextColor"
+                    android:visibility="gone"
+                    tools:text="No networks are listed, so this mode cannot be saved."
+                    tools:visibility="visible" />
 
                 <Button
                     android:id="@+id/save_button"

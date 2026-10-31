@@ -231,6 +231,17 @@
     <string name="split_tunnel_app_mode_bypass">The apps below skip the VPN</string>
     <string name="split_tunnel_app_mode_only">Only the apps below use the VPN</string>
     <string name="split_tunnel_app_search_hint">Search apps</string>
+    <string name="split_tunnel_apps_hint">Mode and Apps work together: Mode chooses which networks the VPN carries, Apps chooses who gets to use it.</string>
+    <string name="split_tunnel_summary_title">What this does</string>
+    <string name="split_tunnel_summary">%1$s %2$s</string>
+    <string name="split_tunnel_summary_apps_all">Every app uses the VPN.</string>
+    <string name="split_tunnel_summary_apps_bypass">Every app uses the VPN except the ones ticked below.</string>
+    <string name="split_tunnel_summary_apps_only">Only the apps ticked below use the VPN.</string>
+    <string name="split_tunnel_summary_networks_off">They reach everything the server routes.</string>
+    <string name="split_tunnel_summary_networks_include">They reach only the networks listed under Networks — nothing else.</string>
+    <string name="split_tunnel_summary_networks_exclude">They reach everything the server routes except the networks listed under Networks.</string>
+    <string name="split_tunnel_problem_no_routes">No networks are listed, so this mode cannot be saved. Add a network above, or set Mode to “Off” if you only want to choose which apps use the VPN.</string>
+    <string name="split_tunnel_problem_no_apps">No apps are ticked, so this would leave every app on the VPN. Tick the apps that should use it.</string>
     <string name="split_tunnel_save">Save</string>
     <string name="split_tunnel_saved">Split tunneling settings saved.</string>
     <string name="split_tunnel_reconnect_needed">Reconnect to apply the new settings.</string>

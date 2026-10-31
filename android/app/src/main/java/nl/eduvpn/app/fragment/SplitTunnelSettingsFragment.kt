@@ -20,6 +20,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
@@ -36,6 +37,7 @@ import nl.eduvpn.app.databinding.FragmentSplitTunnelSettingsBinding
 import nl.eduvpn.app.entity.SplitTunnelAppMode
 import nl.eduvpn.app.entity.SplitTunnelDnsMode
 import nl.eduvpn.app.entity.SplitTunnelMode
+import nl.eduvpn.app.entity.SplitTunnelProblem
 import nl.eduvpn.app.entity.SplitTunnelSettings
 import nl.eduvpn.app.viewmodel.SplitTunnelSettingsViewModel
 
@@ -85,10 +87,10 @@ class SplitTunnelSettingsFragment : BaseFragment<FragmentSplitTunnelSettingsBind
         }
         val adapter = ArrayAdapter(
             requireContext(),
-            android.R.layout.simple_spinner_item,
+            R.layout.item_server_spinner,
             names
         )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        adapter.setDropDownViewResource(R.layout.item_server_spinner_dropdown)
         binding.serverSpinner.adapter = adapter
         viewModel.selectedServer.value?.let { selected ->
             val index = viewModel.servers.indexOfFirst { it.baseURI == selected.baseURI }
@@ -200,11 +202,40 @@ class SplitTunnelSettingsFragment : BaseFragment<FragmentSplitTunnelSettingsBind
             )
             binding.routesContainer.isVisible = settings.mode != SplitTunnelMode.OFF
             binding.defaultGatewayWarning.isVisible = viewModel.isDefaultGateway
+            binding.summary.text = summaryOf(settings)
+            val problem = settings.problem()
+            binding.problem.isVisible = problem != null
+            problem?.let { binding.problem.setText(messageFor(it)) }
             routeAdapter.submitList(settings.routes)
             submitAppList()
         } finally {
             isBinding = false
         }
+    }
+
+    /** The current settings read back in plain words, one sentence per dimension. */
+    private fun summaryOf(settings: SplitTunnelSettings): String {
+        val apps = when {
+            settings.appMode == SplitTunnelAppMode.ONLY -> R.string.split_tunnel_summary_apps_only
+            settings.apps.isEmpty() -> R.string.split_tunnel_summary_apps_all
+            else -> R.string.split_tunnel_summary_apps_bypass
+        }
+        val networks = when (settings.mode) {
+            SplitTunnelMode.OFF -> R.string.split_tunnel_summary_networks_off
+            SplitTunnelMode.INCLUDE_ONLY -> R.string.split_tunnel_summary_networks_include
+            SplitTunnelMode.EXCLUDE -> R.string.split_tunnel_summary_networks_exclude
+        }
+        return getString(
+            R.string.split_tunnel_summary,
+            getString(apps),
+            getString(networks)
+        )
+    }
+
+    @StringRes
+    private fun messageFor(problem: SplitTunnelProblem): Int = when (problem) {
+        SplitTunnelProblem.NO_ROUTES -> R.string.split_tunnel_problem_no_routes
+        SplitTunnelProblem.NO_APPS -> R.string.split_tunnel_problem_no_apps
     }
 
     private fun submitAppList() {
@@ -236,6 +267,14 @@ class SplitTunnelSettingsFragment : BaseFragment<FragmentSplitTunnelSettingsBind
                     }
                     .setCancelable(false)
                     .show()
+            }
+
+            is SplitTunnelSettingsViewModel.Action.Rejected -> {
+                Snackbar.make(
+                    binding.root,
+                    messageFor(action.problem),
+                    Snackbar.LENGTH_LONG
+                ).show()
             }
 
             SplitTunnelSettingsViewModel.Action.OfferReconnect -> {
