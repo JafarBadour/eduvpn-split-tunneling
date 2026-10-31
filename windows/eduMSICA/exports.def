@@ -1,0 +1,14 @@
+;
+;	eduMSICA - MSI Custom Actions
+;
+;	Copyright: 2021-2024 The Commons Conservancy
+;	SPDX-License-Identifier: GPL-3.0+
+;
+
+LIBRARY eduMSICA.dll
+EXPORTS
+	EvaluateComponents
+	RemoveWintunDriver
+	KillExecutableProcesses
+	ResetACLAndPurgeFolder
+	PurgeConfigFolders

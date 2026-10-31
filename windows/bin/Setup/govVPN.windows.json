@@ -1,0 +1,5 @@
+{"arguments": "/install",
+"uri": [ "https://cdn.govvpn.nl/windows/govVPNClient_4.2.exe" ],
+"version": "4.2",
+"changelog_uri": "https://codeberg.org/eduVPN/windows/src/tag/4.2/CHANGES.md",
+"hash-sha256": "33ff7142efa114d79127eee0d4edac442f52958be740f55997cfb77838a04c6b"}

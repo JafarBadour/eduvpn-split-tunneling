@@ -1,0 +1,5 @@
+{"arguments": "/install",
+"uri": [ "https://codeberg.org/eduVPN/windows/releases/download/4.2.2/eduVPNClient_4.2.2.exe" ],
+"version": "4.2.2",
+"changelog_uri": "https://codeberg.org/eduVPN/windows/raw/branch/master/CHANGES.md",
+"hash-sha256": "6cca9b5295d22d5c7e9b9f4aac864636fadb151aa9a6282eb03a5c878fa37562"}

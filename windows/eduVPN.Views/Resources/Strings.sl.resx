@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+              <xsd:attribute name="type" type="xsd:string"/>
+              <xsd:attribute name="mimetype" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string"/>
+              <xsd:attribute name="name" type="xsd:string"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutPageVersion" xml:space="preserve">
+    <value>Verzija {0}</value>
+  </data>
+  <data name="ButtonBackTitle" xml:space="preserve">
+    <value>Nazaj</value>
+  </data>
+  <data name="ButtonCopyErrorTitle" xml:space="preserve">
+    <value>_Kopiraj besedilo napake</value>
+  </data>
+  <data name="ButtonDismissErrorTitle" xml:space="preserve">
+    <value>_Opusti napako</value>
+  </data>
+  <data name="ButtonSettingsTitle" xml:space="preserve">
+    <value>Na_stavitve</value>
+  </data>
+  <data name="NumberToHumanReadable" xml:space="preserve">
+    <value>{0:G} {1}{2}</value>
+    <comment>{0}=number, {1}=prefix ("k", "M", "G", etc.), {2}=unit (m, B, V, A, etc.)</comment>
+  </data>
+  <data name="SelfUpdatePromptPageChangelogTitle" xml:space="preserve">
+    <value>Kaj je novega?</value>
+  </data>
+  <data name="SelfUpdatePromptPageText" xml:space="preserve">
+    <value>Na voljo je novejša in izboljšana verzija odjemalca. Ostanite posodobljeni!</value>
+  </data>
+  <data name="SelfUpdatePromptPageTitle" xml:space="preserve">
+    <value>Posodobitev na voljo</value>
+  </data>
+  <data name="SelfUpdatePromptPageUpdateTitle" xml:space="preserve">
+    <value>Prenesi in _posodobi zdaj
+(Odjemalec se bo ponovno zagnal)</value>
+  </data>
+  <data name="SettingsCorruptErrorMessage" xml:space="preserve">
+    <value>Program {0} je zaznal, da se je datoteka z vašimi uporabniškimi nastavitvami {1} pokvarila. Lahko gre za posledico zrušenja ali nepravilne zaustavitve programa.
+
+Če nadaljujete, bodo vaše uporabniške nastavitve ponastavljene na privzeto.</value>
+    <comment>{0}=application name, {1}=filename</comment>
+  </data>
+  <data name="SettingsCorruptErrorTitle" xml:space="preserve">
+    <value>Pokvarjene uporabniške nastavitve</value>
+  </data>
+  <data name="SettingsPagePreferTCPLabel" xml:space="preserve">
+    <value>Raje poveži s _TCP</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoBytesIn2" xml:space="preserve">
+    <value>Dol:</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoBytesOut2" xml:space="preserve">
+    <value>Gor:</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoValidFor" xml:space="preserve">
+    <value>Veljavno za</value>
+  </data>
+  <data name="ConnectionPageConnectionInfo" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="SystemTrayBalloonConnectedMessage" xml:space="preserve">
+    <value>IP={0}, IPv6={1}</value>
+    <comment>{0}=IP address, {1}=IPv6 address</comment>
+  </data>
+  <data name="SystemTrayBalloonConnectedTitle" xml:space="preserve">
+    <value>{0} je povezan</value>
+    <comment>{0}=Profile name</comment>
+  </data>
+  <data name="SystemTrayBalloonDisconnectedMessage" xml:space="preserve">
+    <value>Odklopljen</value>
+  </data>
+  <data name="SystemTrayBalloonHiddenMessage" xml:space="preserve">
+    <value>Okno je bilo pomanjšano semle.</value>
+  </data>
+  <data name="SystemTrayMenuAbout" xml:space="preserve">
+    <value>O progr_amu ...</value>
+  </data>
+  <data name="SystemTrayMenuExit" xml:space="preserve">
+    <value>I_zhod</value>
+  </data>
+  <data name="SystemTrayMenuOpen" xml:space="preserve">
+    <value>_Odpri</value>
+  </data>
+  <data name="SystemTrayMenuSettings" xml:space="preserve">
+    <value>Na_stavitve ...</value>
+  </data>
+  <data name="FlowDirection" xml:space="preserve">
+    <value>LTR</value>
+    <comment>LTR=Left-to-Right, RTL=Right-to-Left</comment>
+  </data>
+  <data name="SearchPageQueryLabel" xml:space="preserve">
+    <value>Poiščite svojo ustanovo ...</value>
+  </data>
+  <data name="SearchPageOrganizationsLabel" xml:space="preserve">
+    <value>Ustan_ova</value>
+  </data>
+  <data name="SearchPageOwnServerLabel" xml:space="preserve">
+    <value>Poveži lastni strežnik</value>
+  </data>
+  <data name="SearchPageOwnServersLabel" xml:space="preserve">
+    <value>Svoj st_režnik</value>
+  </data>
+  <data name="SearchPageInstituteAccessServersLabel" xml:space="preserve">
+    <value>_Strežnik</value>
+  </data>
+  <data name="SearchPageTitle" xml:space="preserve">
+    <value>Poiščite svojo ustanovo</value>
+  </data>
+  <data name="LocationLabel" xml:space="preserve">
+    <value>_Lokacija</value>
+  </data>
+  <data name="AuthorizationPageText" xml:space="preserve">
+    <value>Aplikacija potrebuje pooblastilo in je odprla vaš brskalnik. Ko boste končali pooblastitev, bo nadaljevala.</value>
+  </data>
+  <data name="AuthorizationPageTitle" xml:space="preserve">
+    <value>Zahtevano pooblastilo</value>
+  </data>
+  <data name="ButtonCancelTitle" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+  <data name="HomePageChangeSecureInternetServerTitle" xml:space="preserve">
+    <value>Spremeni loka_cijo</value>
+  </data>
+  <data name="ButtonAboutTitle" xml:space="preserve">
+    <value>_Vizitka</value>
+  </data>
+  <data name="HomePageAddTitle" xml:space="preserve">
+    <value>Dod_aj</value>
+  </data>
+  <data name="InstituteAccessLabel" xml:space="preserve">
+    <value>Dostop do ustanove</value>
+  </data>
+  <data name="HomePageOwnServerLabel1" xml:space="preserve">
+    <value>Drugi strežniki</value>
+  </data>
+  <data name="SecureInternetLabel" xml:space="preserve">
+    <value>Varni splet</value>
+  </data>
+  <data name="SearchPageOtherServerTitle" xml:space="preserve">
+    <value>Dodaj drug strežnik</value>
+  </data>
+  <data name="SelectSecureInternetCountryPageTitle" xml:space="preserve">
+    <value>Izberite lokacijo</value>
+  </data>
+  <data name="SettingsPageTitle" xml:space="preserve">
+    <value>Nastavitve</value>
+  </data>
+  <data name="ConnectionPageSupportContactsLabel" xml:space="preserve">
+    <value>Podpora:</value>
+  </data>
+  <data name="SettingsPageViewLogButtonLabel" xml:space="preserve">
+    <value>Dnevnik povezave</value>
+  </data>
+  <data name="SettingsPageViewLogTitle" xml:space="preserve">
+    <value>Og_led dnevnika ...</value>
+  </data>
+  <data name="SessionStatusTypeConnected" xml:space="preserve">
+    <value>Povezano</value>
+  </data>
+  <data name="SessionStatusTypeConnecting" xml:space="preserve">
+    <value>Povezovanje ...</value>
+  </data>
+  <data name="SessionStatusTypeDisconnecting" xml:space="preserve">
+    <value>Odklapljanje ...</value>
+  </data>
+  <data name="SessionStatusTypeError" xml:space="preserve">
+    <value>Napaka povezave</value>
+  </data>
+  <data name="SessionStatusTypeInitializing" xml:space="preserve">
+    <value>Nastavljanje ...</value>
+  </data>
+  <data name="ConnectionPageProfilesLabel" xml:space="preserve">
+    <value>_Profili</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoLabel" xml:space="preserve">
+    <value>Podatk_i povezave</value>
+  </data>
+  <data name="ConnectionPageOAuthValidLabel" xml:space="preserve">
+    <value>Veljavno za</value>
+  </data>
+  <data name="SelfUpdateProgressPageTitle" xml:space="preserve">
+    <value>Prenašanje posodobitve ...</value>
+  </data>
+  <data name="ForgetLabel" xml:space="preserve">
+    <value>_Pozabi</value>
+  </data>
+  <data name="SelectOwnServerPageTitle" xml:space="preserve">
+    <value>Naslov strežnika</value>
+  </data>
+  <data name="HomePageOwnServerLabel2" xml:space="preserve">
+    <value>Strežniki</value>
+  </data>
+  <data name="SelectOwnServerPageAddServerTitle" xml:space="preserve">
+    <value>_Dodaj strežnik</value>
+  </data>
+  <data name="SelectOwnServerPageHostnameLabel" xml:space="preserve">
+    <value>Tukaj vnesite naslov strežnika</value>
+  </data>
+  <data name="ConnectionPageProfilesLoadingText" xml:space="preserve">
+    <value>Spisek razpoložljivih profilov se nalaga.
+Prosimo, počakajte ...</value>
+  </data>
+  <data name="SearchPageNoResultsText" xml:space="preserve">
+    <value>Ni zadetkov. Preverite iskalni ukaz ali poskusite drugo ustanovo</value>
+  </data>
+  <data name="TimeSpanNotAvailable" xml:space="preserve">
+    <value>(Ni na voljo)</value>
+    <comment>Displayed when a time span (e.g. time to expiration) cannot be determined</comment>
+  </data>
+  <data name="SessionStatusTypeDisconnected" xml:space="preserve">
+    <value>Ni povezano</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoDataTransferred" xml:space="preserve">
+    <value>Preneseno podatkov</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="ConnectionPageSessionExpired" xml:space="preserve">
+    <value>Ta seja je potekla</value>
+  </data>
+  <data name="ConnectionPageSessionRenew" xml:space="preserve">
+    <value>Podaljšaj sejo</value>
+  </data>
+  <data name="SystemTrayBalloonRenewSessionMessage" xml:space="preserve">
+    <value>Podaljšati pred {0}</value>
+    <comment>{0}=date and time</comment>
+  </data>
+  <data name="SystemTrayBalloonRenewSessionTitle" xml:space="preserve">
+    <value>{0} bo kmalu potekel</value>
+    <comment>{0}=Server name</comment>
+  </data>
+  <data name="TimeSpanDaysAndHours" xml:space="preserve">
+    <value>{0:dan|dneva|dnevi|dni} in {1:ura|uri|ure|ur}</value>
+    <comment>{0}=pluralizable number of days, {1}=pluralizable number of hours</comment>
+  </data>
+  <data name="TimeSpanHoursAndMinutes" xml:space="preserve">
+    <value>{0:ura|uri|ure|ur} in {1:minuta|minuti|minute|minut}</value>
+    <comment>{0}=pluralizable number of hours, {1}=pluralizable number of minutes</comment>
+  </data>
+  <data name="TimeSpanMinutesAndSeconds" xml:space="preserve">
+    <value>{0:minuta|minuti|minute|minut} in {1:sekunda|sekundi|sekunde|sekund}</value>
+    <comment>{0}=pluralizable number of minutes, {1}=pluralizable number of seconds</comment>
+  </data>
+  <data name="TimeSpanSeconds" xml:space="preserve">
+    <value>{0:sekunda|sekundi|sekunde|sekund}</value>
+    <comment>{0}=pluralizable number of seconds</comment>
+  </data>
+  <data name="SettingsPageStartOnSignon" xml:space="preserve">
+    <value>_Zaženi ob prijavi</value>
+  </data>
+  <data name="SystemTrayBalloonAutoReconnectFailedMessage2" xml:space="preserve">
+    <value>{0} zahteva ponovno pooblastitev.</value>
+    <comment>{0}=Server name</comment>
+  </data>
+  <data name="SystemTrayBalloonAutoReconnectFailedTitle" xml:space="preserve">
+    <value>Ni ponovno povezano do {0}</value>
+    <comment>{0}=Server name</comment>
+  </data>
+  <data name="ConnectionPageProfilesEmptyText" xml:space="preserve">
+    <value>Na voljo ni nobenega profila za povezavo.</value>
+  </data>
+  <data name="ConnectionPageProfilesEmptyWithoutSupportText" xml:space="preserve">
+    <value>Obrnite se na operaterja strežnika.</value>
+  </data>
+  <data name="ConnectionPageProfilesEmptyWithSupportText" xml:space="preserve">
+    <value>Obrnite se na podporo.</value>
+  </data>
+  <data name="AboutPageChangelogTitle" xml:space="preserve">
+    <value>Dnevnik sprememb ...</value>
+  </data>
+  <data name="AboutPageUpdateTitle" xml:space="preserve">
+    <value>Prenesi {0} in _posodobi zdaj
+(Odjemalec se bo ponovno zagnal)</value>
+    <comment>{0}=version number</comment>
+  </data>
+  <data name="PleaseWaitPageTitle" xml:space="preserve">
+    <value>Tole bo trajalo nekaj sekund ...</value>
+  </data>
+  <data name="SessionStatusTypeWaiting" xml:space="preserve">
+    <value>Čakam ...</value>
+  </data>
+  <data name="AuthorizationPageNote" xml:space="preserve">
+    <value>Če se vaš brskalnik iz nekega razloga ni odprl, ali ste spletno stran pomotoma zaprli, je tukaj URL, ki ga lahko kopirate in prilepite v zaupanja vreden brskalnik na tem računalniku ter dokončate avtorizacijo odjemalca tam:</value>
+  </data>
+  <data name="ButtonCopyUriTitle" xml:space="preserve">
+    <value>_Kopiraj URI</value>
+  </data>
+  <data name="SessionStatusTypeTesting" xml:space="preserve">
+    <value>Povezovanje ...</value>
+    <comment>A state where WireGuard tunnel is activated, but the traffic is not confirmed yet.
+Was "Testing..." but got a user complaint what this means. GUI doesn't provide enough space for explicit explanation. Other OS eduVPN clients don't report this state. But, Windows client still needs this state internally. So, just merging the state description with "Connecting..." state should do.</comment>
+  </data>
+  <data name="AuthorizationPageMoreInfoLabel" xml:space="preserve">
+    <value>Več _informacij</value>
+  </data>
+  <data name="SystemTrayMenuConnectionInfoBytesIn" xml:space="preserve">
+    <value>Dol: {0}</value>
+    <comment>{0}=number of bytes, kilobytes, megabytes downloaded</comment>
+  </data>
+  <data name="SystemTrayMenuConnectionInfoBytesOut" xml:space="preserve">
+    <value>Gor: {0}</value>
+    <comment>{0}=number of bytes, kilobytes, megabytes uploaded</comment>
+  </data>
+  <data name="SettingsPageWireGuardKillSwitchLabel" xml:space="preserve">
+    <value>_Blokiraj promet izven VPN</value>
+  </data>
+  <data name="SystemTrayMenuConnectionInfoValidFor" xml:space="preserve">
+    <value>Veljavno za: {0}</value>
+    <comment>{0}=time in days, hours, minutes and finally seconds</comment>
+  </data>
+  <data name="HomePageServerDelisted" xml:space="preserve">
+    <value>Ni več na voljo: obrnite se na oddelek IT vaše organizacije.</value>
+    <comment>Displayed next to servers that has been delisted from discovery.</comment>
+  </data>
+  <data name="ConnectionPageSessionFailover" xml:space="preserve">
+    <value>Ponovi s _TCP</value>
+  </data>
+</root>

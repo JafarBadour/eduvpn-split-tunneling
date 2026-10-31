@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+              <xsd:attribute name="type" type="xsd:string"/>
+              <xsd:attribute name="mimetype" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string"/>
+              <xsd:attribute name="name" type="xsd:string"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorInvalidSignature" xml:space="preserve">
+    <value>La vérification de la signature a échoué. L'intégrité de {0} n'est pas valide.</value>
+  </data>
+  <data name="ErrorEndpointsLoad" xml:space="preserve">
+    <value>Le chargement des points d'accès de l'API a échoué. </value>
+  </data>
+  <data name="ErrorProfileListLoad" xml:space="preserve">
+    <value>Le chargement de la liste des profils a échoué. </value>
+  </data>
+  <data name="ErrorProfileConfigLoad" xml:space="preserve">
+    <value>Le chargement du profile de configuration a échoué.</value>
+  </data>
+  <data name="ErrorInvalidAccessToken" xml:space="preserve">
+    <value>L'autorisation du client à utiliser {0} a échoué. </value>
+    <comment>{0}=Provider</comment>
+  </data>
+  <data name="OpenVPNStateTypeAddingRoutes" xml:space="preserve">
+    <value>Ajout des routes au système ...</value>
+  </data>
+  <data name="OpenVPNStateTypeAssigningIP" xml:space="preserve">
+    <value>Attribution de l'adresse IP à l'interface réseau virtuelle ... </value>
+  </data>
+  <data name="OpenVPNStateTypeAuthenticating" xml:space="preserve">
+    <value>Authentification au serveur ...</value>
+  </data>
+  <data name="OpenVPNStateTypeConnected" xml:space="preserve">
+    <value>Connecté.</value>
+  </data>
+  <data name="OpenVPNStateTypeConnecting" xml:space="preserve">
+    <value>Connexion en cours...</value>
+  </data>
+  <data name="OpenVPNStateTypeExiting" xml:space="preserve">
+    <value>Sortie en cours...</value>
+  </data>
+  <data name="OpenVPNStateTypeFatalError" xml:space="preserve">
+    <value>OpenVPN a remonté une erreur fatale.</value>
+  </data>
+  <data name="OpenVPNStateTypeGettingConfiguration" xml:space="preserve">
+    <value>Téléchargement des options de configuration du serveur... </value>
+  </data>
+  <data name="OpenVPNStateTypeReconnecting" xml:space="preserve">
+    <value>Un redémarrage a eu lieu...</value>
+  </data>
+  <data name="OpenVPNStateTypeWaiting" xml:space="preserve">
+    <value>En attente de la réponse initiale du serveur... </value>
+  </data>
+  <data name="ErrorInvalidPropertyName" xml:space="preserve">
+    <value>Le nom de la propriété {0} n'est pas valide. </value>
+    <comment>{0}=Property name</comment>
+  </data>
+  <data name="ErrorInteractiveService" xml:space="preserve">
+    <value>Service Interactif échoué.</value>
+  </data>
+  <data name="ErrorDownloading" xml:space="preserve">
+    <value>Échec du téléchargement. Veuillez vérifier votre connexion internet.</value>
+  </data>
+  <data name="ErrorUploading" xml:space="preserve">
+    <value>Échec du chargement. Veuillez vérifier votre connexion internet.</value>
+  </data>
+  <data name="OpenVPNStateTypeResolving" xml:space="preserve">
+    <value>Résolution de l'IP du serveur ...</value>
+  </data>
+  <data name="OpenVPNStateTypeTcpConnecting" xml:space="preserve">
+    <value>Connexion au serveur TCP ...</value>
+  </data>
+  <data name="ErrorDownloadingSignature" xml:space="preserve">
+    <value>Echec du téléchargement de la signature du service web.</value>
+  </data>
+  <data name="ErrorInvalidMinisignPublicKey" xml:space="preserve">
+    <value>La clé publique Minisign n'est pas valide. </value>
+  </data>
+  <data name="ErrorDuplicateMinisignPublicKey" xml:space="preserve">
+    <value>La clé publique Minisign avec l'ID {0:X} existe déjà.</value>
+  </data>
+  <data name="ErrorUnsupportedMinisignSignature" xml:space="preserve">
+    <value>La signature Minisign n'est pas supportée.</value>
+  </data>
+  <data name="ErrorInvalidMinisignSignature" xml:space="preserve">
+    <value>La signature Minisign n'est pas valide.</value>
+  </data>
+  <data name="ErrorUnsupportedMinisignPublicKey" xml:space="preserve">
+    <value>La clé publique Minisign n'est pas supportée.</value>
+  </data>
+  <data name="ErrorUntrustedMinisignPublicKey" xml:space="preserve">
+    <value>La clé publique Minisign n'est pas fiable.</value>
+  </data>
+  <data name="ErrorInvalidHostname" xml:space="preserve">
+    <value>Nom d'hôte invalide : les noms d'hôte contiennent des lettres, des chiffres, des tirets et des points.  </value>
+  </data>
+  <data name="ErrorWireGuardTunnelManagerService" xml:space="preserve">
+    <value>Échec du Service Tunnel Manager.</value>
+  </data>
+  <data name="WarningDefaultGatewayIsVPN" xml:space="preserve">
+    <value>Votre ordinateur utilise déjà un tunnel VPN pour le trafic de données par défaut. Il est peu probable qu'une seconde connexion VPN fonctionne.</value>
+  </data>
+  <data name="WarningWindowsUpdatesStalled" xml:space="preserve">
+    <value>Votre ordinateur n'a pas installé les mises à jour Windows récemment. Veuillez vérifier les mises à jour et/ou installer une version plus récente et supportée de Windows.
+Votre organisation peut décider à l'avenir d'interdire les connexions provenant d'ordinateurs non mis à jour.</value>
+  </data>
+  <data name="WarningNoTrafficDetected" xml:space="preserve">
+    <value>Aucun traffic de données VPN n'a été détecté. Il est possible que votre connexion Internet bloque ou limite le traffic UDP. Envisagez de passer au TCP.</value>
+  </data>
+  <data name="WarningAnotherUserSession" xml:space="preserve">
+    <value>Il y a d'autres sessions utilisateur sur cet ordinateur. L'établissement d'une connexion VPN à cet instant donnerait aussi accès au réseau aux autres utilisateurs. En attente de la déconnexion des autres utilisateurs...</value>
+  </data>
+  <data name="TooManyResults" xml:space="preserve">
+    <value>... et ainsi de suite</value>
+    <comment>This text is displayed at the end of the list when there are too many items.</comment>
+  </data>
+  <data name="ErrorRegistryKeyMissing" xml:space="preserve">
+    <value>{0} key is missing. Please reinstall the application.</value>
+  </data>
+  <data name="ErrorRegistryValueMissing" xml:space="preserve">
+    <value>{0} value is missing. Please reinstall the application.</value>
+  </data>
+  <data name="ErrorOpenVPNExeProcess" xml:space="preserve">
+    <value>The openvpn.exe process did not start. This might be a result of corrupt configuration or a broken installation.</value>
+  </data>
+</root>

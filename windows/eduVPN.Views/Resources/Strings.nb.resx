@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+              <xsd:attribute name="type" type="xsd:string"/>
+              <xsd:attribute name="mimetype" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string"/>
+              <xsd:attribute name="name" type="xsd:string"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutPageVersion" xml:space="preserve">
+    <value>Versjon {0}</value>
+  </data>
+  <data name="ButtonBackTitle" xml:space="preserve">
+    <value>Tilbake</value>
+  </data>
+  <data name="ButtonCopyErrorTitle" xml:space="preserve">
+    <value>_Kopier feilmelding</value>
+  </data>
+  <data name="ButtonDismissErrorTitle" xml:space="preserve">
+    <value>_Lukk feilmelding</value>
+  </data>
+  <data name="ButtonSettingsTitle" xml:space="preserve">
+    <value>_Innstillinger</value>
+  </data>
+  <data name="NumberToHumanReadable" xml:space="preserve">
+    <value>{0:G} {1} {2}</value>
+    <comment>{0}=number, {1}=prefix ("k", "M", "G", etc.), {2}=unit (m, B, V, A, etc.)</comment>
+  </data>
+  <data name="SelfUpdatePromptPageChangelogTitle" xml:space="preserve">
+    <value>Hva er nytt?</value>
+  </data>
+  <data name="SelfUpdatePromptPageText" xml:space="preserve">
+    <value>En ny og forbedret versjon av klienten er tilgjengelig. Hold deg oppdatert!</value>
+  </data>
+  <data name="SelfUpdatePromptPageTitle" xml:space="preserve">
+    <value>Oppdatering tilgjengelig</value>
+  </data>
+  <data name="SelfUpdatePromptPageUpdateTitle" xml:space="preserve">
+    <value>Last ned og _oppdater nå
+(Klienten vil starte på nytt)</value>
+  </data>
+  <data name="SettingsCorruptErrorMessage" xml:space="preserve">
+    <value>{0} har oppdaget at brukerinnstillingsfila {1} har blitt korrupt. Dette kan skje etter en kræsj.
+
+Hvis du fortsetter vil brukerinnstillingene dine bli tilbakestilt til standardinnstillingene.</value>
+    <comment>{0}=application name, {1}=filename</comment>
+  </data>
+  <data name="SettingsCorruptErrorTitle" xml:space="preserve">
+    <value>Korrupte brukerinnstillinger</value>
+  </data>
+  <data name="SettingsPagePreferTCPLabel" xml:space="preserve">
+    <value>Foretrekk _TCP-tilkobling</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoBytesIn2" xml:space="preserve">
+    <value>Lastet ned:</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoBytesOut2" xml:space="preserve">
+    <value>Lastet opp:</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoValidFor" xml:space="preserve">
+    <value>Gyldig i</value>
+  </data>
+  <data name="ConnectionPageConnectionInfo" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="SystemTrayBalloonConnectedMessage" xml:space="preserve">
+    <value>IP={0}, IPv6={1}</value>
+    <comment>{0}=IP address, {1}=IPv6 address</comment>
+  </data>
+  <data name="SystemTrayBalloonConnectedTitle" xml:space="preserve">
+    <value>{0} tilkoblet</value>
+    <comment>{0}=Profile name</comment>
+  </data>
+  <data name="SystemTrayBalloonDisconnectedMessage" xml:space="preserve">
+    <value>Frakoblet</value>
+  </data>
+  <data name="SystemTrayBalloonHiddenMessage" xml:space="preserve">
+    <value>Vinduet har blitt minimert her.</value>
+  </data>
+  <data name="SystemTrayMenuAbout" xml:space="preserve">
+    <value>_Om...</value>
+  </data>
+  <data name="SystemTrayMenuExit" xml:space="preserve">
+    <value>_Avslutt</value>
+  </data>
+  <data name="SystemTrayMenuOpen" xml:space="preserve">
+    <value>_Åpne</value>
+  </data>
+  <data name="SystemTrayMenuSettings" xml:space="preserve">
+    <value>_Innstillinger...</value>
+  </data>
+  <data name="FlowDirection" xml:space="preserve">
+    <value>LTR</value>
+    <comment>LTR=Left-to-Right, RTL=Right-to-Left</comment>
+  </data>
+  <data name="SearchPageQueryLabel" xml:space="preserve">
+    <value>Søk etter instituttet ditt...</value>
+  </data>
+  <data name="SearchPageOrganizationsLabel" xml:space="preserve">
+    <value>_Organisasjon</value>
+  </data>
+  <data name="SearchPageOwnServerLabel" xml:space="preserve">
+    <value>Koble til din egen tjener</value>
+  </data>
+  <data name="SearchPageOwnServersLabel" xml:space="preserve">
+    <value>Egen tj_ener</value>
+  </data>
+  <data name="SearchPageInstituteAccessServersLabel" xml:space="preserve">
+    <value>_Tjener</value>
+  </data>
+  <data name="SearchPageTitle" xml:space="preserve">
+    <value>Finn ditt institutt</value>
+  </data>
+  <data name="LocationLabel" xml:space="preserve">
+    <value>_Plassering</value>
+  </data>
+  <data name="AuthorizationPageText" xml:space="preserve">
+    <value>Appen trenger godkjenning og har åpnet nettleseren din. Den vil fortsette når du har godkjent den.</value>
+  </data>
+  <data name="AuthorizationPageTitle" xml:space="preserve">
+    <value>Godkjenning kreves</value>
+  </data>
+  <data name="ButtonCancelTitle" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="HomePageChangeSecureInternetServerTitle" xml:space="preserve">
+    <value>_Bytt plassering</value>
+  </data>
+  <data name="ButtonAboutTitle" xml:space="preserve">
+    <value>O_m</value>
+  </data>
+  <data name="HomePageAddTitle" xml:space="preserve">
+    <value>_Legg til</value>
+  </data>
+  <data name="InstituteAccessLabel" xml:space="preserve">
+    <value>Instituttilgang</value>
+  </data>
+  <data name="HomePageOwnServerLabel1" xml:space="preserve">
+    <value>Andre tjenere</value>
+  </data>
+  <data name="SecureInternetLabel" xml:space="preserve">
+    <value>Sikkert internett</value>
+  </data>
+  <data name="SearchPageOtherServerTitle" xml:space="preserve">
+    <value>Legg til en annen tjener</value>
+  </data>
+  <data name="SelectSecureInternetCountryPageTitle" xml:space="preserve">
+    <value>Velg en plassering</value>
+  </data>
+  <data name="SettingsPageTitle" xml:space="preserve">
+    <value>Innstillinger</value>
+  </data>
+  <data name="ConnectionPageSupportContactsLabel" xml:space="preserve">
+    <value>Brukerstøtte:</value>
+  </data>
+  <data name="SettingsPageViewLogButtonLabel" xml:space="preserve">
+    <value>Tilkoblingslogg</value>
+  </data>
+  <data name="SettingsPageViewLogTitle" xml:space="preserve">
+    <value>Se _loggen...</value>
+  </data>
+  <data name="SessionStatusTypeConnected" xml:space="preserve">
+    <value>Tilkoblet</value>
+  </data>
+  <data name="SessionStatusTypeConnecting" xml:space="preserve">
+    <value>Kobler til…</value>
+  </data>
+  <data name="SessionStatusTypeDisconnecting" xml:space="preserve">
+    <value>Kobler fra...</value>
+  </data>
+  <data name="SessionStatusTypeError" xml:space="preserve">
+    <value>Tilkoblingsfeil</value>
+  </data>
+  <data name="SessionStatusTypeInitializing" xml:space="preserve">
+    <value>Konfigurerer...</value>
+  </data>
+  <data name="ConnectionPageProfilesLabel" xml:space="preserve">
+    <value>_Profiler</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoLabel" xml:space="preserve">
+    <value>Tilkoblings_info</value>
+  </data>
+  <data name="ConnectionPageOAuthValidLabel" xml:space="preserve">
+    <value>Gyldig i</value>
+  </data>
+  <data name="SelfUpdateProgressPageTitle" xml:space="preserve">
+    <value>Laster ned oppdatering...</value>
+  </data>
+  <data name="ForgetLabel" xml:space="preserve">
+    <value>_Glem</value>
+  </data>
+  <data name="SelectOwnServerPageTitle" xml:space="preserve">
+    <value>Tjeneradresse</value>
+  </data>
+  <data name="HomePageOwnServerLabel2" xml:space="preserve">
+    <value>Tjenere</value>
+  </data>
+  <data name="SelectOwnServerPageAddServerTitle" xml:space="preserve">
+    <value>L_egg til tjener</value>
+  </data>
+  <data name="SelectOwnServerPageHostnameLabel" xml:space="preserve">
+    <value>Skriv inn tjeneradressen her</value>
+  </data>
+  <data name="ConnectionPageProfilesLoadingText" xml:space="preserve">
+    <value>Liste over tilgjengelige profiler lastes inn.
+Vennligst vent...</value>
+  </data>
+  <data name="SearchPageNoResultsText" xml:space="preserve">
+    <value>Ingen resultater, sjekk søkekommandoen din eller prøv et annet institutt.</value>
+  </data>
+  <data name="TimeSpanNotAvailable" xml:space="preserve">
+    <value>(Utilgjengelig)</value>
+    <comment>Displayed when a time span (e.g. time to expiration) cannot be determined</comment>
+  </data>
+  <data name="SessionStatusTypeDisconnected" xml:space="preserve">
+    <value>Ikke tilkoblet</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoDataTransferred" xml:space="preserve">
+    <value>Data overført</value>
+  </data>
+  <data name="ConnectionPageConnectionInfoProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="ConnectionPageSessionExpired" xml:space="preserve">
+    <value>Denne økten har løpt ut</value>
+  </data>
+  <data name="ConnectionPageSessionRenew" xml:space="preserve">
+    <value>Forny økten</value>
+  </data>
+  <data name="SystemTrayBalloonRenewSessionMessage" xml:space="preserve">
+    <value>Forny før {0}</value>
+    <comment>{0}=date and time</comment>
+  </data>
+  <data name="SystemTrayBalloonRenewSessionTitle" xml:space="preserve">
+    <value>{0} er i ferd med å løpe ut</value>
+    <comment>{0}=Server name</comment>
+  </data>
+  <data name="TimeSpanDaysAndHours" xml:space="preserve">
+    <value>{0:dag|dager} og {1:time|timer}</value>
+    <comment>{0}=pluralizable number of days, {1}=pluralizable number of hours</comment>
+  </data>
+  <data name="TimeSpanHoursAndMinutes" xml:space="preserve">
+    <value>{0:time|timer} og {1:minutt|minutter}</value>
+    <comment>{0}=pluralizable number of hours, {1}=pluralizable number of minutes</comment>
+  </data>
+  <data name="TimeSpanMinutesAndSeconds" xml:space="preserve">
+    <value>{0:minutt|minutter} og {1:sekund|sekunder}</value>
+    <comment>{0}=pluralizable number of minutes, {1}=pluralizable number of seconds</comment>
+  </data>
+  <data name="TimeSpanSeconds" xml:space="preserve">
+    <value>{0:sekund|sekunder}</value>
+    <comment>{0}=pluralizable number of seconds</comment>
+  </data>
+  <data name="SettingsPageStartOnSignon" xml:space="preserve">
+    <value>_Start ved pålogging</value>
+  </data>
+  <data name="SystemTrayBalloonAutoReconnectFailedMessage2" xml:space="preserve">
+    <value>{0} krever ny godkjenning.</value>
+    <comment>{0}=Server name</comment>
+  </data>
+  <data name="SystemTrayBalloonAutoReconnectFailedTitle" xml:space="preserve">
+    <value>Koblet ikke til {0} igjen</value>
+    <comment>{0}=Server name</comment>
+  </data>
+  <data name="ConnectionPageProfilesEmptyText" xml:space="preserve">
+    <value>Det er ingen profiler tilgjengelig for å koble til.</value>
+  </data>
+  <data name="ConnectionPageProfilesEmptyWithoutSupportText" xml:space="preserve">
+    <value>Ta kontakt med tjeneroperatøren.</value>
+  </data>
+  <data name="ConnectionPageProfilesEmptyWithSupportText" xml:space="preserve">
+    <value>Ta kontakt med brukerstøtte.</value>
+  </data>
+  <data name="AboutPageChangelogTitle" xml:space="preserve">
+    <value>Endringslogg...</value>
+  </data>
+  <data name="AboutPageUpdateTitle" xml:space="preserve">
+    <value>Last ned {0} og oppdater nå
+(Klienten vil starte på nytt)</value>
+    <comment>{0}=version number</comment>
+  </data>
+  <data name="PleaseWaitPageTitle" xml:space="preserve">
+    <value>Dette vil ta noen sekunder...</value>
+  </data>
+  <data name="SessionStatusTypeWaiting" xml:space="preserve">
+    <value>Venter...</value>
+  </data>
+  <data name="AuthorizationPageNote" xml:space="preserve">
+    <value>Hvis nettleseren din ikke åpnet seg, eller du lukket nettsiden ved et uhell, kan du kopiere og lime denne URL-en inn i en trygg nettleser på denne datamaskinen og fullføre klientautorisasjonen der:</value>
+  </data>
+  <data name="ButtonCopyUriTitle" xml:space="preserve">
+    <value>_Kopier URI</value>
+  </data>
+  <data name="SessionStatusTypeTesting" xml:space="preserve">
+    <value>Kobler til…</value>
+    <comment>A state where WireGuard tunnel is activated, but the traffic is not confirmed yet.
+Was "Testing..." but got a user complaint what this means. GUI doesn't provide enough space for explicit explanation. Other OS eduVPN clients don't report this state. But, Windows client still needs this state internally. So, just merging the state description with "Connecting..." state should do.</comment>
+  </data>
+  <data name="AuthorizationPageMoreInfoLabel" xml:space="preserve">
+    <value>Mer _info</value>
+  </data>
+  <data name="SystemTrayMenuConnectionInfoBytesIn" xml:space="preserve">
+    <value>Nedlastet: {0}</value>
+    <comment>{0}=number of bytes, kilobytes, megabytes downloaded</comment>
+  </data>
+  <data name="SystemTrayMenuConnectionInfoBytesOut" xml:space="preserve">
+    <value>Opplastet: {0}</value>
+    <comment>{0}=number of bytes, kilobytes, megabytes uploaded</comment>
+  </data>
+  <data name="SettingsPageWireGuardKillSwitchLabel" xml:space="preserve">
+    <value>_Blokker trafikk utenfor VPN</value>
+  </data>
+  <data name="SystemTrayMenuConnectionInfoValidFor" xml:space="preserve">
+    <value>Gyldig i: {0}</value>
+    <comment>{0}=time in days, hours, minutes and finally seconds</comment>
+  </data>
+  <data name="HomePageServerDelisted" xml:space="preserve">
+    <value>Ikke lenger tilgjengelig: kontakt din organisasjons IT-avdeling.</value>
+    <comment>Displayed next to servers that has been delisted from discovery.</comment>
+  </data>
+  <data name="ConnectionPageSessionFailover" xml:space="preserve">
+    <value>Retry using _TCP</value>
+  </data>
+</root>

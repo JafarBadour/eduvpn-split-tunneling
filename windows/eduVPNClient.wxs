@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    eduVPN - VPN for education and research
+
+    Copyright: 2017-2024 The Commons Conservancy
+    SPDX-License-Identifier: GPL-3.0+
+-->
+
+<?define LanguageList=ar;de;es;es-ES;fr;it;nb;nl;pt-PT;sl;tr;uk?>
+
+<?define openvpnserv.exe.ComponentGUID = "{501E24B9-1EE1-4982-84$(var.ClientId)-52AD4697AF10}"?>
+<?define eduWGSvcHost.exe.ComponentGUID = "{ABCA5853-91AF-4ED3-90$(var.ClientId)-5C1142DFFEF1}"?>
+<?define Client.exe.ComponentGUID = "{61234C26-2ACA-4076-81$(var.ClientId)-201D4AE50A74}"?>
+<?if $(var.ClientTarget) = "eduVPN"?>
+    <?define OldProductGUIDs={03CB2E09-0CAD-469B-AB45-655D66FE3B65};{0841DE4F-F902-41E6-B0CD-820A36D52B0E};{08EFF53C-15CB-4CE5-BA6E-8C93274B795E};{0B43FFC8-2FCD-461E-A2AE-16F9DC6A183D};{0E05ED6A-162E-490D-A86B-4D1754B73586};{0E142612-80B6-41DA-B018-CDB5AD4755AD};{0ECF4980-96D5-47B5-B1E0-FDDBEF02BF54};{12E71E11-B4B2-4F9D-8D0C-2D8DE2912637};{14ACE545-3D1E-4261-8E3E-D09389B7DC45};{1C44BEDC-0BA8-4AA5-B256-35358AA63D37};{20607E48-5B55-49A0-85FA-324B88405825};{20C03B25-2908-4B88-A9B4-43BACEE9F0D1};{26C061F4-0B3C-4504-87F5-1242186FD3E4};{2BBA222F-8D7B-4753-B3D8-98C67A9600CF};{2DD2C4E5-02ED-415E-A32F-1D3864715A56};{30DDCF52-4B2D-4D19-BC08-D65240DB321F};{37F3A6BD-34BA-4495-B6D2-906BB7AE7F90};{3827A306-CF9D-4563-9A49-592452B3B2B3};{3B2B4912-3847-4D91-A326-B96094959E8B};{41FE8D9A-4F4E-4C9D-8FA0-2C084D8AA2D2};{476E2607-8BA4-42B0-8B30-B6AC07158419};{47A7E1A5-A9D1-4B50-AF87-42CE5213A843};{4B3862B7-C58C-459C-B470-CA16BA4A68CB};{5116EF0B-FC1D-4310-8B31-8F2B00B2CBBF};{5232255B-AEFF-48EB-B7D2-D9DDE5EB9239};{5461A901-8935-4D30-A1E2-78EF195D4EC2};{58C633A1-6357-42A4-9953-91EC71C71450};{5A6DD426-111A-4DD2-AA89-4F036D0F4C48};{5CDB1F77-0AC9-41DD-8B5D-6B3E2A97C898};{5EFB583A-FAAE-4CDA-B2DD-80CE51C3B9A0};{5FC9442C-7B87-4E23-8085-DDAC61549D91};{60634577-01E3-4B26-8D8A-57ED6BAD3CBA};{60B2F5C3-F34A-4812-B9C0-6DFEBFF09A1D};{60E84675-E746-4603-B251-5B47F66CBFA4};{739A267F-5B41-4828-AC35-41E7B7683856};{78738805-E2DC-407B-89E7-A26D789BAF9E};{7A818601-E231-4A33-A3D0-775A05A2D4A6};{7B1FBFE6-92B3-4B6D-A808-A26DF770606A};{7FD5B9C8-1C74-4789-BF33-87E3A6EF6CE6};{803E3649-24C4-4F8B-AB5E-59EE7B3736BF};{81292611-58F5-4893-908D-653FC8F2BEA5};{82794A05-BA03-47F6-BFBC-07D8D29F5E84};{82AD5A76-89BA-466B-8EAF-339FC95125CC};{852699DE-2476-4B5F-88E7-FF6E4F8857B8};{85BCE1C8-4A69-4F21-8509-2E02F72355FF};{88A64758-C09D-4CFF-ADD8-2D02BF9262B7};{8AA8BC85-09C9-47D0-8284-3E79D64D88F1};{8C3E9E9C-CC76-4F8D-A6EB-B2355451F938};{93D94585-B36B-4199-9D2A-8AB6BA6B6D1E};{94EB5DFF-78AD-4DC8-B663-B8017C00EE3C};{955AAA6D-EDEE-42E5-A4BD-DB2BE2052676};{9A7F021A-EB4C-401C-9196-60589CE51C70};{9C29CA3B-6C6D-4ED6-8573-89E8DAE89E05};{9DAA52BC-511D-4547-8083-BDA9880291C7};{9FC10C3C-C5C8-4830-B0C4-DF18DA1A1394};{A2BC5B6A-7DF3-4BC4-AB30-A8492DAD41D2};{ADF3E7EE-82D8-4BB8-8698-FD52832CD701};{B142EC9C-D49D-45D8-A6F6-23B635F55BF5};{B2BCB303-6FDE-45F3-9760-E3E77BDB6607};{C28834F3-EE73-4BE1-AEE3-82E77D4DC722};{C2C12548-4F1B-4E20-B376-39A54C5F371F};{C3D2B5A6-3B91-4F1B-B42C-98A9F3050E73};{C74A763B-1EA0-4473-B2C5-F47AFBE4F808};{C80A6D07-DFFC-468B-BDF8-96F1D027E949};{C94815B1-25BF-4F42-950E-3445895FEDC3};{CD8D16F9-340D-4865-9164-9D0EE4B6F77C};{CFEF527D-232C-49D5-9A86-BEF160F048BE};{D73B4DFB-57DC-47E6-ACA9-30E8959F3EA0};{D8AD66E1-C27C-4D68-B334-B7183A36ABDA};{E1E80171-6002-403A-A896-CB6D97C5DB80};{E66CCFAF-E026-405A-9CBE-F85248F4FBA4};{E83C358E-BFFA-4600-83BA-E0B4DB1662D4};{E9B7F177-C6A8-49D7-AD62-D44762FFF209};{EAA1D8B1-192B-4CF9-A94F-3565F33E0F7F};{EC67F277-0699-4DB8-BA80-38E80593CB43};{F018B421-F402-43E6-A0BE-2B9143C24CAD};{F1494643-7CF6-4C15-BE70-D9C06581DE2D};{F53CCDEE-9507-492F-ABF4-02630BB90B13};{FD027AB5-F028-4613-A61D-DCD4CE2BCB1B}?>
+    <?if $(var.Platform) = "x64" Or $(var.Platform) = "ARM64"?>
+        <?define Issue205UpgradeGUID={02EBD828-2565-4BCD-ABFF-E3F48C3F9A23}?>
+    <?else?>
+        <?define Issue205UpgradeGUID={E3746042-5041-4E2F-83E8-0240EF3C60CA}?>
+    <?endif?>
+<?elseif $(var.ClientTarget) = "LetsConnect"?>
+    <?define OldProductGUIDs={062F3398-EA38-4BFF-B440-4A1D918B5D82};{068A54FD-D7B6-4184-BBE8-3F9F861B43C2};{0B44A7F9-A558-469F-B3B7-ADA13A8A58A1};{10C139AD-CA69-4520-A903-FF4A6716D81D};{14907F3E-26D1-4DF1-A002-705E6E07699E};{18DCDA1E-F906-4065-ACB5-08C750CEA7B9};{1E0B0573-624D-4B43-A2F7-ABB3A9E5BEE4};{24CEF599-2910-4731-B1AF-C638B813D3B8};{27D2998E-A8C3-4BE4-A953-C8FC487EE4F4};{2ABB1BDC-4260-4FE5-BABA-26B9C0A42499};{2D25D49E-A818-42FD-8A2A-2FAEC959BB58};{2D2E03D4-8363-46F6-9B65-3733AB7B8454};{3123FED0-DEE0-4CDE-AB82-D25BA33194BD};{327A682E-CFB4-434B-A486-E021DBCD3DB0};{3530C188-0D30-4205-A772-234E1AC913CD};{38096ECD-CEA4-449A-8C17-8A6E4B4C2FAF};{3B2CFCC2-382D-48EA-AC10-AA495ADDF660};{3C594C0B-A2A8-4CE5-BF86-759E9E7B7C25};{40CF54B6-86CD-4A15-A60D-994BCABF841E};{41D9C0F1-9877-4F10-855C-3DAC094962D8};{433DCD39-5308-4E8C-AB16-BB8DC2DD0E9D};{47DF50B7-5F60-4BF8-A93B-A84AB10860DB};{4A65C3E8-2A61-47EE-AB13-B01285963F38};{4A8EC4D4-DCF4-4BD0-8108-F9042BEBA9A0};{4C1FCC7F-758F-44D7-9159-6AD0861A9E58};{4F24A76F-3164-468E-BCE0-AB0D81C7867B};{4F91C80E-9B6F-4CC2-B8A2-9945498EBE6D};{526F6F8D-CB02-4DF6-A9C7-2510EFF0DA1A};{5318F5AC-77A7-4F30-994A-F09A0EE93182};{56A22ECA-46DF-4ACC-9359-526982807A8B};{592963B9-A191-41B0-9995-BC4189041343};{5A26D864-2565-4669-8518-6902670F9557};{5DBA7ECE-7A76-4660-92D0-E73ADC3A8B1F};{5F4812FA-5A9C-4E6B-B358-7970E4D14676};{60C0F2D8-6705-45A8-9677-6199D44A160D};{60D4CEB2-F29B-470A-A0E3-E90FC0F0E7A1};{63E96A6D-6757-463A-BBC1-9A5A1856CCBB};{68180E72-7C03-4A8D-8D41-E902B55E92A7};{6AB91B3D-2CBA-43A5-B665-1F37BFA63BFD};{6B4EA58C-BB18-42C4-A44B-529AEB275068};{6D844C90-FF59-4143-AD53-4AF4A739BD6C};{6DFD6EFC-33CB-4596-9484-BBC90CC325E8};{7022FAF9-E0C0-4DD1-BB87-AD2910680868};{70BEFAA0-2C48-4BE9-BB21-63D7CD365A84};{71641521-F4D5-4633-BBD1-A8701BCDA8B5};{81F3BF17-9801-424A-94F8-DD54E985A2CE};{81FE1967-7C3D-465E-8E41-6201D26603D8};{82AC2CC1-2C22-4A73-9987-582D4BAD8442};{85C9141F-C87A-4625-9518-899465ADB082};{8ABC985A-3AF3-40DC-87D7-F7B96C0C63BE};{8D75C336-E926-4DC8-9BA8-213405254704};{8E5468C9-48BA-4498-B24A-57D3C5781785};{951A4B8E-6347-47CC-BF72-002DE45F1234};{9A5492D7-F0DC-478D-B26D-A1241D0E212A};{9FAACD32-CFB7-4549-9355-07756B9BAD93};{A03D6006-38CE-44FA-914C-08F9A1E8BBD3};{A5CE0B40-C55B-43D7-9835-332DEB32AF80};{A7431B7A-23F3-4D10-829B-92D5A229265E};{AE73690F-0781-4D6C-8FED-B64B7F121165};{B0216147-E14D-49AB-A4D2-9ACA3FA0A8AC};{B78C46A9-3CBF-48F6-BE20-AD89A3FB2204};{B8EAB40E-6B80-4E12-B0CF-106A30D1827F};{BEC9F285-D9F9-4A23-8CC0-B8E043FC9E53};{BEEE0D5B-89C1-42F5-B300-E0135D59541E};{C524F93F-60A7-44B3-963F-EF50FA376BEC};{C593CEB2-5A9F-4AB1-89D3-27AE73818074};{CACC6157-5502-4DA8-9F3B-8B099CF010D8};{D0CD2DD8-F2FC-4A08-A55C-41E292AEB969};{DAB10C94-809C-4FB3-9FBB-56039D0003C1};{DB79D09C-F5DB-4641-9FC1-6B935B454A1E};{DD4C2AA6-5CB0-4487-9195-D55397F4F606};{E770119C-DC10-4E81-9025-D59DFCC3AB1B};{E83D9B53-73E8-47BB-B384-FB6985094730};{E972CFF8-C88F-4329-AE04-54EF66907605};{F0DE4E27-92B4-4507-880B-C9FEAF01CB22};{FA39751B-0E5A-434B-A667-F459BC0FF31C};{FD840DF5-1E0A-47FC-8A4B-79736CA30573};{FDBF4850-F78E-4B4C-8D07-8085983537EB};{FE8D1F27-AE8D-40A7-898C-24278F5A8750}?>
+    <?if $(var.Platform) = "x64" Or $(var.Platform) = "ARM64"?>
+        <?define Issue205UpgradeGUID={090C24F6-1F11-4DB8-9338-68E3526139F5}?>
+    <?else?>
+        <?define Issue205UpgradeGUID={76E93AAB-1F90-4AA3-B7EE-F697A4B1B479}?>
+    <?endif?>
+<?elseif $(var.ClientTarget) = "govVPN"?>
+<?else?>
+    <?error Unknown client?>
+<?endif?>
+<?if $(var.Platform) = "ARM64"?>
+    <?define InstallerVersion=500?>
+<?else?>
+    <?define InstallerVersion=400?>
+<?endif?>
+
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Product
+        Id="$(var.ProductGUID)"
+        UpgradeCode="$(var.UpgradeGUID)"
+        Version="$(var.Version)"
+        Language="!(loc.ProductLanguage)"
+        Name="!(loc.$(var.ClientTarget).Name) $(var.VersionInformational)"
+        Manufacturer="!(loc.ManufacturerName)">
+
+        <Package
+            InstallScope="perMachine"
+            InstallerVersion="$(var.InstallerVersion)"
+            Compressed="yes"
+            SummaryCodepage="!(loc.SummaryCodepage)"
+            ReadOnly="yes"/>
+
+        <Media
+            Id="1"
+            Cabinet="Client.cab"
+            EmbedCab="yes"/>
+
+        <Icon
+            Id="App.ico"
+            SourceFile="$(var.ClientTarget).Client\Resources\App.ico"/>
+
+        <Binary
+            Id="eduMSICA.dll"
+            SourceFile="eduMSICA.dll"/>
+
+        <Property Id="ARPPRODUCTICON" Value="App.ico"/>
+        <Property Id="ARPURLINFOABOUT" Value="$(var.ClientAboutUri)"/>
+
+
+        <!--
+            Upgrading functionality
+        -->
+        <MajorUpgrade
+            DowngradeErrorMessage="!(loc.NewerVersionInstalled)"
+            Schedule="afterInstallInitialize"
+            AllowSameVersionUpgrades="yes"/>
+        <?ifdef Issue205UpgradeGUID?>
+        <Property Id="ISSUE205VERSIONSINSTALLED" Secure="yes"/>
+        <Upgrade Id="$(var.Issue205UpgradeGUID)"><!-- Don't use $(var.UpgradeGUID), as it might change in the future. -->
+            <UpgradeVersion
+                Minimum="3.1.7"
+                Maximum="3.2.1"
+                Property="ISSUE205VERSIONSINSTALLED"
+                OnlyDetect="yes"/>
+        </Upgrade>
+        <?endif?>
+        <?if $(var.ClientTarget) = "eduVPN"?>
+        <Property Id="OLDVERSIONSINSTALLED" Secure="yes"/>
+        <Upgrade Id="{ADD9689E-1061-43AF-85C6-2AAB99A7284E}">
+            <UpgradeVersion
+                Maximum="1.0.10"
+                Property="OLDVERSIONSINSTALLED"
+                MigrateFeatures="yes"/>
+        </Upgrade>
+        <?endif?>
+        <?ifdef TAPWin.UpgradeGUID?>
+        <Property Id="TAPWININSTALLED" Secure="yes"/>
+        <Upgrade Id="$(var.TAPWin.UpgradeGUID)">
+            <UpgradeVersion
+                Minimum="0.0"
+                Property="TAPWININSTALLED"
+                MigrateFeatures="no"
+                IgnoreRemoveFailure="yes"/>
+        </Upgrade>
+        <?endif?>
+        <?ifdef OpenVPN.UpgradeGUID?>
+        <Property Id="OPENVPNINSTALLED" Secure="yes"/>
+        <Upgrade Id="$(var.OpenVPN.UpgradeGUID)">
+            <UpgradeVersion
+                Minimum="0.0"
+                Property="OPENVPNINSTALLED"
+                MigrateFeatures="no"
+                IgnoreRemoveFailure="yes"/>
+        </Upgrade>
+        <?endif?>
+        <?if $(var.ClientTarget) = "eduVPN"?>
+        <Property Id="OLDOPENVPNINSTALLED" Secure="yes"/>
+        <Upgrade Id="{CFE55281-AE4B-42A8-A1C3-76E94A733341}">
+            <UpgradeVersion
+                Maximum="2.4.4.1"
+                Property="OLDOPENVPNINSTALLED"
+                IncludeMaximum="yes"
+                MigrateFeatures="no"
+                IgnoreRemoveFailure="yes"/>
+        </Upgrade>
+        <?endif?>
+        <Property Id="OPENVPNDIRPREV">
+            <ComponentSearch Id="openvpnserv.exe" Guid="$(var.openvpnserv.exe.ComponentGUID)"/>
+        </Property>
+        <SetProperty
+            After="AppSearch"
+            Action="SetOpenVPNDirPrev"
+            Id="OPENVPNDIR"
+            Value="[OPENVPNDIRPREV]"
+            Sequence="first"><![CDATA[OPENVPNDIRPREV AND NOT Installed]]></SetProperty>
+        <Property Id="WIREGUARDDIRPREV">
+            <ComponentSearch Id="eduWGSvcHost.exe" Guid="$(var.eduWGSvcHost.exe.ComponentGUID)"/>
+        </Property>
+        <SetProperty
+            After="AppSearch"
+            Action="SetWireGuardDirPrev"
+            Id="WIREGUARDDIR"
+            Value="[WIREGUARDDIRPREV]"
+            Sequence="first"><![CDATA[WIREGUARDDIRPREV AND NOT Installed]]></SetProperty>
+        <Property Id="COREDIRPREV">
+            <ComponentSearch Id="$(var.ClientTarget).Client.exe" Guid="$(var.Client.exe.ComponentGUID)"/>
+        </Property>
+        <SetProperty
+            After="AppSearch"
+            Action="SetCoreDirPrev"
+            Id="COREDIR"
+            Value="[COREDIRPREV]"
+            Sequence="first"><![CDATA[COREDIRPREV AND NOT Installed]]></SetProperty>
+
+
+        <!--
+            Folders
+        -->
+        <Directory Id="TARGETDIR" Name="SourceDir">
+            <Directory Id="$(var.ProgramFilesFolder)">
+                <Directory Id="PRODUCTDIR" Name="$(var.ClientTitle)" FileSource="$(var.TargetDir)">
+                    <Directory Id="RESDIR" Name="Res" FileSource="$(var.TargetDir)"/>
+                    <Directory Id="OPENVPNDIR" Name="OpenVPN" FileSource="$(var.TargetDir)">
+                        <Directory Id="OPENVPNCONFIGDIR" Name="config"/>
+                    </Directory>
+                    <Directory Id="WIREGUARDDIR" Name="WireGuard" FileSource="$(var.TargetDir)">
+                        <Directory Id="WIREGUARDCONFIGDIR" Name="config"/>
+                    </Directory>
+                    <Directory Id="COREDIR" Name="Core" FileSource="$(var.TargetDirClient)">
+                        <?foreach Language in $(var.LanguageList)?>
+                        <?include Install\$(var.Language)\defs.wxi?>
+                        <Directory Id="RESOURCEDIR$(var.LanguageId)" Name="$(var.Language)"/>
+                        <?endforeach?>
+                    </Directory>
+                </Directory>
+            </Directory>
+            <Directory Id="ProgramMenuFolder"/>
+            <Directory Id="DesktopFolder"/>
+        </Directory>
+
+
+        <!--
+            Compontents
+        -->
+        <DirectoryRef Id="RESDIR">
+            <Component Id="eduVPN.Resources.dll" Guid="{F6C90B86-77AC-49A6-B3$(var.ClientId)-5BCF15028CFA}">
+                <File Source="eduVPN.Resources.dll"/>
+            </Component>
+        </DirectoryRef>
+
+        <DirectoryRef Id="OPENVPNDIR">
+            <Component Id="wintun.dll" Guid="{BCD1B70D-A1D3-4DC1-98$(var.ClientId)-8E90D8EF9FE0}">
+                <File Source="wintun.dll"/>
+            </Component>
+            <Component Id="openvpn.exe" Guid="{4C9A4BD7-3E90-4B61-80$(var.ClientId)-B86E1AADA918}">
+                <File Source="openvpn.exe"/>
+            </Component>
+            <Component Id="openvpnserv.exe" Guid="$(var.openvpnserv.exe.ComponentGUID)">
+                <File Source="openvpnserv.exe"/>
+                <CreateFolder Directory="OPENVPNCONFIGDIR">
+                    <!--
+                        SYSTEM (SY): full (FA)
+                        Administrators (BA): full (FA)
+                        Users (BU): create&list files (0x100003)
+                        CREATOR OWNER (CO): full (FA)
+                    -->
+                    <PermissionEx Id="OPENVPNCONFIGDIR" Sddl="D:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;;0x100003;;;BU)(A;OIIO;FA;;;CO)"/>
+                </CreateFolder>
+                <RemoveFile
+                    Id="OPENVPNCONFIGDIR.ovpn"
+                    Directory="OPENVPNCONFIGDIR"
+                    Name="*.ovpn"
+                    On="uninstall"/>
+                <RemoveFile
+                    Id="OPENVPNCONFIGDIR.ovpn.dpapi"
+                    Directory="OPENVPNCONFIGDIR"
+                    Name="*.ovpn.dpapi"
+                    On="uninstall"/>
+                <RemoveFile
+                    Id="OPENVPNCONFIGDIR.conf"
+                    Directory="OPENVPNCONFIGDIR"
+                    Name="*.conf"
+                    On="uninstall"/>
+                <RemoveFile
+                    Id="OPENVPNCONFIGDIR.txt"
+                    Directory="OPENVPNCONFIGDIR"
+                    Name="*.txt"
+                    On="uninstall"/>
+                <RemoveFolder
+                    Id="OPENVPNCONFIGDIR"
+                    Directory="OPENVPNCONFIGDIR"
+                    On="uninstall"/>
+                <?if $(var.ClientTarget) = "eduVPN"?>
+                <!-- Until 1.0-alpha6, Interactive Service was installed as eduVPNServiceInteractive. -->
+                <ServiceControl
+                    Id="eduVPNServiceInteractive"
+                    Name="eduVPNServiceInteractive"
+                    Stop="install"
+                    Remove="install"/>
+                <?endif?>
+                <ServiceControl
+                    Id="OpenVPNServiceInteractive.$(var.ClientTarget)"
+                    Name="OpenVPNServiceInteractive$$$(var.ClientTarget)"
+                    Start="install"
+                    Stop="both"
+                    Remove="uninstall"/>
+                <ServiceInstall
+                    Id="OpenVPNServiceInteractive.$(var.ClientTarget)"
+                    Name="OpenVPNServiceInteractive$$$(var.ClientTarget)"
+                    DisplayName="@[RESDIR]eduVPN.Resources.dll,-$(var.IDS_CLIENT_PREFIX)5"
+                    Description="@[RESDIR]eduVPN.Resources.dll,-$(var.IDS_CLIENT_PREFIX)6"
+                    Arguments="-instance interactive $$$(var.ClientTarget)"
+                    Type="ownProcess"
+                    Start="auto"
+                    ErrorControl="normal">
+                    <ServiceDependency Id="Dhcp"/>
+                </ServiceInstall>
+            </Component>
+            <Component Id="openvpnserv.exe.reg0" Guid="{4EA1760F-5637-4197-B9$(var.ClientId)-988A5CA2F43D}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="Software\OpenVPN$$$(var.ClientTarget)"
+                    Type="string"
+                    Value="[OPENVPNDIR]"/>
+            </Component>
+            <Component Id="openvpnserv.exe.reg1" Guid="{30E2764C-8719-4FF5-A8$(var.ClientId)-DB982CDCD39F}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="Software\OpenVPN$$$(var.ClientTarget)"
+                    Name="exe_path"
+                    Type="string"
+                    Value="[OPENVPNDIR]openvpn.exe"/>
+            </Component>
+            <Component Id="openvpnserv.exe.reg2" Guid="{C9C1E854-C6F7-4C57-8E$(var.ClientId)-A7DE2EA2A744}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="Software\OpenVPN$$$(var.ClientTarget)"
+                    Name="config_dir"
+                    Type="string"
+                    Value="[OPENVPNCONFIGDIR]"/>
+            </Component>
+            <Component Id="openvpnserv.exe.reg3" Guid="{A0279218-786F-4058-87$(var.ClientId)-9FB6EAF66B41}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="Software\OpenVPN$$$(var.ClientTarget)"
+                    Name="config_ext"
+                    Type="string"
+                    Value="ovpn.dpapi"/>
+            </Component>
+            <Component Id="openvpnserv.exe.reg4" Guid="{C1BE59CF-289E-4C1F-AF$(var.ClientId)-74F7DFC3E93E}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="Software\OpenVPN$$$(var.ClientTarget)"
+                    Name="log_dir"
+                    Type="string"
+                    Value="[OPENVPNCONFIGDIR]"/>
+            </Component>
+            <Component Id="openvpnserv.exe.reg5" Guid="{052AA969-1297-47CA-B6$(var.ClientId)-405998210B12}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="Software\OpenVPN$$$(var.ClientTarget)"
+                    Name="log_append"
+                    Type="string"
+                    Value="0"/>
+            </Component>
+            <Component Id="openvpnserv.exe.reg6" Guid="{EF695BBC-43FE-4094-AF$(var.ClientId)-103F7D189CDD}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="Software\OpenVPN$$$(var.ClientTarget)"
+                    Name="priority"
+                    Type="string"
+                    Value="NORMAL_PRIORITY_CLASS"/>
+            </Component>
+            <Component Id="openvpnserv.exe.reg7" Guid="{4FEA94A7-259A-441F-A6$(var.ClientId)-016A8D225686}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="Software\OpenVPN$$$(var.ClientTarget)"
+                    Name="ovpn_admin_group"
+                    Type="string"
+                    Value="Users"/>
+            </Component>
+        </DirectoryRef>
+
+        <DirectoryRef Id="WIREGUARDDIR">
+            <Component Id="wireguard.dll" Guid="{E7781023-18B3-4F9B-9E$(var.ClientId)-03584826E039}">
+                <File Source="wireguard.dll"/>
+            </Component>
+            <Component Id="tunnel.dll" Guid="{CA1CA6A8-7DC4-4E3E-AC$(var.ClientId)-B181C08E3244}">
+                <File Source="tunnel.dll"/>
+            </Component>
+            <Component Id="eduWGSvcHost.exe" Guid="$(var.eduWGSvcHost.exe.ComponentGUID)">
+                <File Source="eduWGSvcHost.exe"/>
+                <CreateFolder Directory="WIREGUARDCONFIGDIR">
+                    <!--
+                        SYSTEM (SY): full (FA)
+                        Administrators (BA): full (FA)
+                        Users (BU): create&list files (0x100003)
+                        CREATOR OWNER (CO): full (FA)
+                    -->
+                    <PermissionEx Id="WIREGUARDCONFIGDIR" Sddl="D:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;;0x100003;;;BU)(A;OIIO;FA;;;CO)"/>
+                </CreateFolder>
+                <RemoveFile
+                    Id="WIREGUARDCONFIGDIR.conf"
+                    Directory="WIREGUARDCONFIGDIR"
+                    Name="*.conf"
+                    On="uninstall"/>
+                <RemoveFile
+                    Id="WIREGUARDCONFIGDIR.conf.dpapi"
+                    Directory="WIREGUARDCONFIGDIR"
+                    Name="*.conf.dpapi"
+                    On="uninstall"/>
+                <RemoveFile
+                    Id="WIREGUARDCONFIGDIR.txt"
+                    Directory="WIREGUARDCONFIGDIR"
+                    Name="*.txt"
+                    On="uninstall"/>
+                <RemoveFile
+                    Id="WIREGUARDCONFIGDIR.log.bin"
+                    Directory="WIREGUARDCONFIGDIR"
+                    Name="log.bin"
+                    On="uninstall"/>
+                <RemoveFolder
+                    Id="WIREGUARDCONFIGDIR"
+                    Directory="WIREGUARDCONFIGDIR"
+                    On="uninstall"/>
+                <ServiceControl
+                    Id="eduWGManager.$(var.ClientTarget)"
+                    Name="eduWGManager$$$(var.ClientTarget)"
+                    Start="install"
+                    Stop="both"
+                    Remove="uninstall"/>
+                <ServiceInstall
+                    Id="eduWGManager.$(var.ClientTarget)"
+                    Name="eduWGManager$$$(var.ClientTarget)"
+                    DisplayName="@[WIREGUARDDIR]eduWGSvcHost.exe,-$(var.IDS_CLIENT_PREFIX)1"
+                    Description="@[WIREGUARDDIR]eduWGSvcHost.exe,-$(var.IDS_CLIENT_PREFIX)2"
+                    Arguments="$(var.ClientTarget) Manager"
+                    Type="ownProcess"
+                    Start="auto"
+                    ErrorControl="normal">
+                    <ServiceDependency Id="Dhcp"/>
+                </ServiceInstall>
+            </Component>
+            <Component Id="eduWGSvcHost.exe.reg0" Guid="{CB21AF47-4A94-45EB-A5$(var.ClientId)-D9678FA38F97}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="SYSTEM\CurrentControlSet\Services\Eventlog\Application\eduWGSvcHost$$$(var.ClientTarget)"
+                    Name="EventMessageFile"
+                    Type="string"
+                    Value="[WIREGUARDDIR]eduWGSvcHost.exe"/>
+            </Component>
+            <Component Id="eduWGSvcHost.exe.reg1" Guid="{BF1F4CDB-40A9-496C-AC$(var.ClientId)-088417E0CE3B}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="SYSTEM\CurrentControlSet\Services\Eventlog\Application\eduWGSvcHost$$$(var.ClientTarget)"
+                    Name="TypesSupported"
+                    Type="integer"
+                    Value="7"/>
+            </Component>
+        </DirectoryRef>
+
+        <DirectoryRef Id="COREDIR">
+            <Component Id="Prism.dll" Guid="{4A143204-1EBB-4BDE-BA$(var.ClientId)-B0770670ECC3}">
+                <File Source="$(var.TargetDirClient)Prism.dll"/>
+            </Component>
+            <Component Id="Utf8Json.dll" Guid="{F0CE9BF2-1EB5-4841-BA$(var.ClientId)-7B88004889C9}">
+                <File Source="$(var.TargetDirClient)Utf8Json.dll"/>
+            </Component>
+            <Component Id="System.Runtime.CompilerServices.Unsafe.dll" Guid="{8C0AACE5-89B8-4B57-97$(var.ClientId)-C159063D118D}">
+                <File Source="$(var.TargetDirClient)System.Runtime.CompilerServices.Unsafe.dll"/>
+            </Component>
+            <Component Id="System.Threading.Tasks.Extensions.dll" Guid="{35AE212E-AC55-4FCF-AD$(var.ClientId)-399741745E78}">
+                <File Source="$(var.TargetDirClient)System.Threading.Tasks.Extensions.dll"/>
+            </Component>
+            <Component Id="System.ValueTuple.dll" Guid="{3E155270-E425-4CFA-BA$(var.ClientId)-7317A8C12339}">
+                <File Source="$(var.TargetDirClient)System.ValueTuple.dll"/>
+            </Component>
+            <Component Id="eduEx.dll" Guid="{36A66334-6B59-48A1-8B$(var.ClientId)-512FE8F3EE6A}">
+                <File Source="$(var.TargetDirClient)eduEx.dll"/>
+            </Component>
+            <Component Id="eduOpenVPN.dll" Guid="{3D0AF961-809D-479E-BE$(var.ClientId)-ED6457A8519A}">
+                <File Source="$(var.TargetDirClient)eduOpenVPN.dll"/>
+            </Component>
+            <Component Id="eduWireGuard.dll" Guid="{FF3F5F45-AC23-4A5B-BE$(var.ClientId)-AA72A2B378D0}">
+                <File Source="$(var.TargetDirClient)eduWireGuard.dll"/>
+            </Component>
+            <Component Id="eduvpn_common.dll" Guid="{F6146737-4EAB-4FDD-8E$(var.ClientId)-AC4DE178C4E0}">
+                <File Source="$(var.TargetDirClient)eduvpn_common.dll"/>
+            </Component>
+            <Component Id="eduvpn_windows.dll" Guid="{06AF60C6-26D5-4CAD-AA$(var.ClientId)-2E3E77FA84A8}">
+                <File Source="$(var.TargetDirClient)eduvpn_windows.dll"/>
+            </Component>
+            <Component Id="eduVPN.dll" Guid="{0DC980F5-147E-408A-9E$(var.ClientId)-E3C02AE2FCBA}">
+                <File Source="$(var.TargetDirClient)eduVPN.dll"/>
+            </Component>
+            <Component Id="eduVPN.Views.dll" Guid="{D87A53A9-295E-4E10-88$(var.ClientId)-9580E76160A0}">
+                <File Source="$(var.TargetDirClient)eduVPN.Views.dll"/>
+            </Component>
+            <Component Id="$(var.ClientTarget).Client.exe" Guid="$(var.Client.exe.ComponentGUID)">
+                <File Source="$(var.TargetDirClient)$(var.ClientTarget).Client.exe"/>
+            </Component>
+            <Component Id="$(var.ClientTarget).Client.exe.config" Guid="{45701D9C-8997-43DE-86$(var.ClientId)-326773549F26}">
+                <File Source="$(var.TargetDirClient)$(var.ClientTarget).Client.exe.config"/>
+            </Component>
+            <Component Id="$(var.ClientTarget).Client.exe.StartMenuShortcut" Guid="{30029230-E864-4CBC-A0$(var.ClientId)-8D8B189895C2}">
+                <Shortcut
+                    Id="$(var.ClientTarget).Client.exe.StartMenuShortcut"
+                    Directory="ProgramMenuFolder"
+                    Name="$(var.ClientTitle) Client" DisplayResourceDll="[RESDIR]eduVPN.Resources.dll" DisplayResourceId="$(var.IDS_CLIENT_PREFIX)1"
+                    DescriptionResourceDll="[RESDIR]eduVPN.Resources.dll" DescriptionResourceId="$(var.IDS_CLIENT_PREFIX)2"
+                    Target="[COREDIR]$(var.ClientTarget).Client.exe"
+                    WorkingDirectory="COREDIR"
+                    Icon="App.ico"/>
+                <RemoveFolder Id="$(var.ClientTarget).Client.exe.StartMenuShortcut" Directory="ProgramMenuFolder" On="uninstall"/>
+                <RegistryValue Root="HKCU" Key="SOFTWARE\$(var.ClientUrn)" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes"/>
+            </Component>
+            <Component Id="$(var.ClientTarget).Client.exe.DesktopShortcut" Guid="{C630B2C1-7CD1-4E9C-90$(var.ClientId)-1F6EA79C5D85}">
+                <Shortcut
+                    Id="$(var.ClientTarget).Client.exe.DesktopShortcut"
+                    Directory="DesktopFolder"
+                    Name="$(var.ClientTitle) Client" DisplayResourceDll="[RESDIR]eduVPN.Resources.dll" DisplayResourceId="$(var.IDS_CLIENT_PREFIX)1"
+                    DescriptionResourceDll="[RESDIR]eduVPN.Resources.dll" DescriptionResourceId="$(var.IDS_CLIENT_PREFIX)2"
+                    Target="[COREDIR]$(var.ClientTarget).Client.exe"
+                    WorkingDirectory="COREDIR"
+                    Icon="App.ico"/>
+                <RemoveFolder Id="$(var.ClientTarget).Client.exe.DesktopShortcut" Directory="DesktopFolder" On="uninstall"/>
+                <RegistryValue Root="HKCU" Key="SOFTWARE\$(var.ClientUrn)" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes"/>
+                <Condition>ADDDESKTOPSHORTCUT=1</Condition>
+            </Component>
+            <Component Id="$(var.ClientTarget).Client.exe.StartOnSignon" Guid="{D83E7F79-E156-4B11-98$(var.ClientId)-BCBCF5E9B84F}">
+                <RegistryValue
+                    Root="HKLM"
+                    Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+                    Name="$(var.ClientTarget)"
+                    Type="string"
+                    Value="&quot;[COREDIR]$(var.ClientTarget).Client.exe&quot; /signon"/>
+            </Component>
+
+            <!-- Add/Remove Programs Localization -->
+            <Component Id="ARP.DisplayName">
+                <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\$(var.ProductGUID)" Name="DisplayName_Localized" Type="string" Value="@[RESDIR]eduVPN.Resources.dll,-$(var.IDS_CLIENT_PREFIX)1"/>
+
+                <!-- Remove stale registry entries of old installations. -->
+                <?ifdef OldProductGUIDs?>
+                <?foreach OldProductGUID in $(var.OldProductGUIDs)?>
+                <RemoveRegistryKey Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\$(var.OldProductGUID)" Action="removeOnInstall"/>
+                <?endforeach?>
+                <?endif?>
+            </Component>
+            <Component Id="ARP.Publisher">
+                <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\$(var.ProductGUID)" Name="Publisher_Localized" Type="string" Value="@[RESDIR]eduVPN.Resources.dll,-$(var.IDS_CLIENT_PREFIX)3"/>
+            </Component>
+        </DirectoryRef>
+        <?foreach Language in $(var.LanguageList)?>
+        <?include Install\$(var.Language)\defs.wxi?>
+        <DirectoryRef Id="RESOURCEDIR$(var.LanguageId)">
+            <Component Id="eduOpenVPN.resources.dll.$(var.LanguageId)" Guid="{F8C05323-1B02-$(var.LanguageId)-A3$(var.ClientId)-84B11ABE904D}">
+                <File Id="eduOpenVPN.resources.dll.$(var.LanguageId)" Source="$(var.TargetDirClient)$(var.Language)\eduOpenVPN.resources.dll"/>
+            </Component>
+            <Component Id="eduWireGuard.resources.dll.$(var.LanguageId)" Guid="{866ADB16-4463-$(var.LanguageId)-AD$(var.ClientId)-FEB63FA1C48B}">
+                <File Id="eduWireGuard.resources.dll.$(var.LanguageId)" Source="$(var.TargetDirClient)$(var.Language)\eduWireGuard.resources.dll"/>
+            </Component>
+            <Component Id="eduVPN.resources.dll.$(var.LanguageId)" Guid="{44C82307-41F5-$(var.LanguageId)-8F$(var.ClientId)-D1785F6776E2}">
+                <File Id="eduVPN.resources.dll.$(var.LanguageId)" Source="$(var.TargetDirClient)$(var.Language)\eduVPN.resources.dll"/>
+            </Component>
+            <Component Id="eduVPN.Views.resources.dll.$(var.LanguageId)" Guid="{8BABD0AE-B662-$(var.LanguageId)-A3$(var.ClientId)-096D71CCCC64}">
+                <File Id="eduVPN.Views.resources.dll.$(var.LanguageId)" Source="$(var.TargetDirClient)$(var.Language)\eduVPN.Views.resources.dll"/>
+            </Component>
+        </DirectoryRef>
+        <?endforeach?>
+
+
+        <!--
+            Features
+        -->
+        <Feature Id="$(var.ClientTarget).Client" Title="!(loc.$(var.ClientTarget).Name)" Level="1">
+            <ComponentRef Id="eduVPN.Resources.dll"/>
+
+            <ComponentRef Id="wintun.dll"/>
+            <ComponentRef Id="openvpn.exe"/>
+            <ComponentRef Id="openvpnserv.exe"/>
+            <ComponentRef Id="openvpnserv.exe.reg0"/>
+            <ComponentRef Id="openvpnserv.exe.reg1"/>
+            <ComponentRef Id="openvpnserv.exe.reg2"/>
+            <ComponentRef Id="openvpnserv.exe.reg3"/>
+            <ComponentRef Id="openvpnserv.exe.reg4"/>
+            <ComponentRef Id="openvpnserv.exe.reg5"/>
+            <ComponentRef Id="openvpnserv.exe.reg6"/>
+            <ComponentRef Id="openvpnserv.exe.reg7"/>
+
+            <ComponentRef Id="wireguard.dll"/>
+            <ComponentRef Id="tunnel.dll"/>
+            <ComponentRef Id="eduWGSvcHost.exe"/>
+            <ComponentRef Id="eduWGSvcHost.exe.reg0"/>
+            <ComponentRef Id="eduWGSvcHost.exe.reg1"/>
+
+            <ComponentRef Id="Prism.dll"/>
+            <ComponentRef Id="Utf8Json.dll"/>
+            <ComponentRef Id="System.Runtime.CompilerServices.Unsafe.dll"/>
+            <ComponentRef Id="System.Threading.Tasks.Extensions.dll"/>
+            <ComponentRef Id="System.ValueTuple.dll"/>
+            <ComponentRef Id="eduEx.dll"/>
+            <ComponentRef Id="eduOpenVPN.dll"/>
+            <ComponentRef Id="eduWireGuard.dll"/>
+            <ComponentRef Id="eduvpn_common.dll"/>
+            <ComponentRef Id="eduvpn_windows.dll"/>
+            <ComponentRef Id="eduVPN.dll"/>
+            <ComponentRef Id="eduVPN.Views.dll"/>
+            <ComponentRef Id="$(var.ClientTarget).Client.exe"/>
+            <ComponentRef Id="$(var.ClientTarget).Client.exe.config"/>
+            <ComponentRef Id="$(var.ClientTarget).Client.exe.StartMenuShortcut"/>
+            <ComponentRef Id="$(var.ClientTarget).Client.exe.DesktopShortcut"/>
+            <ComponentRef Id="$(var.ClientTarget).Client.exe.StartOnSignon"/>
+            <ComponentRef Id="ARP.DisplayName"/>
+            <ComponentRef Id="ARP.Publisher"/>
+
+            <?foreach Language in $(var.LanguageList)?>
+            <?include Install\$(var.Language)\defs.wxi?>
+            <ComponentRef Id="eduOpenVPN.resources.dll.$(var.LanguageId)"/>
+            <ComponentRef Id="eduWireGuard.resources.dll.$(var.LanguageId)"/>
+            <ComponentRef Id="eduVPN.resources.dll.$(var.LanguageId)"/>
+            <ComponentRef Id="eduVPN.Views.resources.dll.$(var.LanguageId)"/>
+            <?endforeach?>
+        </Feature>
+
+
+        <!--
+            Custom Actions
+        -->
+        <CustomAction
+            Id="EvaluateComponents"
+            BinaryKey="eduMSICA.dll"
+            DllEntry="EvaluateComponents"/>
+
+        <CustomAction
+            Id="PurgeConfigFolders"
+            BinaryKey="eduMSICA.dll"
+            DllEntry="PurgeConfigFolders"/>
+
+        <CustomAction
+            Id="RemoveWintunDriver"
+            BinaryKey="eduMSICA.dll"
+            DllEntry="RemoveWintunDriver"
+            Execute="deferred"
+            Impersonate="no"/>
+
+        <CustomAction
+            Id="KillExecutableProcesses"
+            BinaryKey="eduMSICA.dll"
+            DllEntry="KillExecutableProcesses"
+            Execute="deferred"
+            Impersonate="no"/>
+
+        <InstallExecuteSequence>
+            <Custom
+                Action="EvaluateComponents"
+                After="ProcessComponents"/>
+
+            <Custom
+                Action="PurgeConfigFolders"
+                Before="InstallInitialize"/>
+
+            <Custom
+                Action="RemoveWintunDriver"
+                Before="RemoveFiles"/>
+
+            <Custom
+                Action="KillExecutableProcesses"
+                Before="StopServices"/>
+        </InstallExecuteSequence>
+
+        <UI>
+            <Error Id="2550">!(eduMSICA [2]: [3]: Error [4]: [5])</Error>
+        </UI>
+    </Product>
+</Wix>
