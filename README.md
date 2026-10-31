@@ -98,6 +98,11 @@ documented per client:
 
 No on-device or against-a-live-server testing has been done.
 
+`android/build_app_git.sh` is a release script that clones its own copy from a hard-coded
+`GIT_REPO=https://codeberg.org/eduVPN/android`, so it builds *upstream*, not this tree — it was
+left untouched. Point `GIT_REPO` at this repository and adjust `APP_DIR` if you ever want a signed
+build from here.
+
 ## Licence
 
 Both clients are GPLv3, and that is unchanged — the subtrees keep their own licence files and
