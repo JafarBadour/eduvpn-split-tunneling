@@ -241,4 +241,13 @@ Your organization might opt to prevent connections from insecure computers in th
   <data name="SplitTunnelTooManyRoutes" xml:space="preserve">
     <value>No more networks can be added to this server.</value>
   </data>
+  <data name="SplitTunnelAddAppTitle" xml:space="preserve">
+    <value>Choose apps to send through the VPN</value>
+  </data>
+  <data name="SplitTunnelAddAppFilter" xml:space="preserve">
+    <value>Apps (*.exe)</value>
+  </data>
+  <data name="ErrorSplitTunnelApps" xml:space="preserve">
+    <value>Sending the chosen apps through the VPN failed.</value>
+  </data>
 </root>

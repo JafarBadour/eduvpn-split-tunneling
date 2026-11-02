@@ -420,5 +420,32 @@ namespace eduVPN.Resources {
                 return ResourceManager.GetString("SplitTunnelTooManyRoutes", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose apps to send through the VPN
+        /// </summary>
+        internal static string SplitTunnelAddAppTitle {
+            get {
+                return ResourceManager.GetString("SplitTunnelAddAppTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apps (*.exe)
+        /// </summary>
+        internal static string SplitTunnelAddAppFilter {
+            get {
+                return ResourceManager.GetString("SplitTunnelAddAppFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending the chosen apps through the VPN failed.
+        /// </summary>
+        internal static string ErrorSplitTunnelApps {
+            get {
+                return ResourceManager.GetString("ErrorSplitTunnelApps", resourceCulture);
+            }
+        }
     }
 }

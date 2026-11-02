@@ -10,6 +10,7 @@
 #include "driver.h"
 #include "resource.h"
 #include "ringlogger.h"
+#include "splittunnel.h"
 #include <Messages.h>
 #include <Shlwapi.h>
 #include <WinStd/SDDL.h>
@@ -277,6 +278,8 @@ enum class message_code
 	deactivate_tunnel,
 	get_tunnel_config,
 	tunnel_config,
+	activate_split_tunnel,
+	deactivate_split_tunnel,
 };
 
 struct message {
@@ -303,12 +306,20 @@ struct message_config : message {
 	char config[];
 };
 
+struct message_activate_split_tunnel : message {
+	IN_ADDR vpn_ipv4; // Zero when the VPN has no IPv4 address.
+	IN6_ADDR vpn_ipv6; // Zero when the VPN has no IPv6 address.
+	unsigned int apps_len;
+	char apps[]; // UTF-8 application paths, each terminated by a zero.
+};
+
 #define PIPE_MSG_BUFFER 0x10000
 
 static DWORD WINAPI client_thread(_In_ LPVOID lpThreadParameter)
 {
 	DWORD ret;
 	wstring tunnel_name;
+	const void* split_tunnel_owner = &tunnel_name; // Unique per client connection.
 	try {
 		file pipe(lpThreadParameter);
 		event read_complete(CreateEventW(NULL, TRUE, FALSE, NULL));
@@ -393,6 +404,7 @@ static DWORD WINAPI client_thread(_In_ LPVOID lpThreadParameter)
 				case message_code::deactivate_tunnel: {
 					if (tunnel_name.empty())
 						throw logic_error("Tunnel is not active");
+					splittunnel::stop(split_tunnel_owner);
 					deactivate_tunnel(tunnel_name.c_str(), true);
 					tunnel_name.clear();
 					break;
@@ -427,6 +439,33 @@ static DWORD WINAPI client_thread(_In_ LPVOID lpThreadParameter)
 						throw win_runtime_error(err, "WaitForMultipleObjects returned unexpectedly");
 					continue;
 				}
+
+				case message_code::activate_split_tunnel: {
+					auto* _msg_in = reinterpret_cast<const message_activate_split_tunnel*>(msg_in.data());
+					if (msg_in.size() < sizeof(message_activate_split_tunnel) ||
+						msg_in.size() < sizeof(message_activate_split_tunnel) + _msg_in->apps_len)
+						throw invalid_argument("Invalid request");
+					static const IN6_ADDR in6addr_none = {};
+					vector<wstring> apps;
+					for (unsigned int i = 0, start = 0; i < _msg_in->apps_len; ++i)
+						if (!_msg_in->apps[i]) {
+							if (i > start) {
+								wstring app;
+								MultiByteToWideChar(CP_UTF8, 0, _msg_in->apps + start, (int)(i - start), app);
+								apps.push_back(move(app));
+							}
+							start = i + 1;
+						}
+					splittunnel::start(split_tunnel_owner,
+						_msg_in->vpn_ipv4.s_addr ? &_msg_in->vpn_ipv4 : nullptr,
+						memcmp(&_msg_in->vpn_ipv6, &in6addr_none, sizeof(IN6_ADDR)) ? &_msg_in->vpn_ipv6 : nullptr,
+						apps);
+					break;
+				}
+
+				case message_code::deactivate_split_tunnel:
+					splittunnel::stop(split_tunnel_owner);
+					break;
 
 				default:
 					throw invalid_argument("Unknown message");
@@ -473,6 +512,7 @@ static DWORD WINAPI client_thread(_In_ LPVOID lpThreadParameter)
 		ret = 1;
 	}
 
+	splittunnel::stop(split_tunnel_owner);
 	if (!tunnel_name.empty())
 		deactivate_tunnel(tunnel_name.c_str(), false);
 
@@ -499,6 +539,11 @@ static VOID WINAPI manager_service(_In_ DWORD dwNumServicesArgs, _In_opt_count_(
 	try
 	{
 		driver::init();
+		WCHAR driver_path[MAX_PATH];
+		wcscpy_s(driver_path, module_file_path);
+		PathRemoveFileSpecW(driver_path);
+		PathAppendW(driver_path, L"mullvad-split-tunnel.sys");
+		splittunnel::init(wstring_printf(L"eduSplitTunnel$%s", client_id).c_str(), driver_path);
 
 		winstd::security_attributes sa;
 		if (!ConvertStringSecurityDescriptorToSecurityDescriptor(
@@ -572,6 +617,7 @@ static VOID WINAPI manager_service(_In_ DWORD dwNumServicesArgs, _In_opt_count_(
 		log(e);
 		service_status.dwWin32ExitCode = ERROR_PROCESS_ABORTED;
 	}
+	splittunnel::shutdown();
 	service_status.dwCurrentState = SERVICE_STOPPED;
 	service_status.dwControlsAccepted = 0;
 	SetServiceStatus(service_handle, &service_status);
@@ -693,6 +739,12 @@ int APIENTRY wWinMain(HINSTANCE hInst, HINSTANCE hInstPrev, PWSTR cmdline, int c
 		if (_wcsicmp(wargv[1], L"eduVPN") == 0)
 		{
 			client_id = L"eduVPN";
+			client_type = client_type_t::eduvpn;
+		}
+		else if (_wcsicmp(wargv[1], L"eduVPNDebug") == 0)
+		{
+			// Side-by-side build of this tree: eduVPN, under its own service instance.
+			client_id = L"eduVPNDebug";
 			client_type = client_type_t::eduvpn;
 		}
 		else if (_wcsicmp(wargv[1], L"LetsConnect") == 0)

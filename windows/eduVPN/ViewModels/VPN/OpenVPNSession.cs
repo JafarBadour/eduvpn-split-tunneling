@@ -50,6 +50,23 @@ namespace eduVPN.ViewModels.VPN
         /// </summary>
         private eduOpenVPN.Management.Session ManagementSession;
 
+        /// <summary>
+        /// Split tunneling settings this session was started with
+        /// </summary>
+        private SplitTunnelSettings SplitTunnel = SplitTunnelSettings.Off;
+
+        /// <summary>
+        /// Connection to the WireGuard tunnel manager service, which drives per-app split tunneling
+        /// for OpenVPN too; <c>null</c> when not in use
+        /// </summary>
+        /// <remarks>The service stops per-app split tunneling when this connection closes.</remarks>
+        private eduWireGuard.ManagerService.Session SplitTunnelSession;
+
+        /// <summary>
+        /// Tunnel addresses per-app split tunneling was last activated for
+        /// </summary>
+        private IPAddress SplitTunnelIPv4, SplitTunnelIPv6;
+
         #endregion
 
         #region Properties
@@ -177,6 +194,7 @@ namespace eduVPN.ViewModels.VPN
                         // it is switched off the configuration is returned unchanged, so the
                         // generated .ovpn stays byte-identical.
                         var splitTunnel = Properties.SettingsEx.Default.SplitTunnelSettings.Get(Server.Id);
+                        SplitTunnel = splitTunnel;
                         if (splitTunnel.IsActive)
                             Trace.TraceInformation("Applying split tunneling ({0}) to OpenVPN configuration {1}", splitTunnel.Mode, ConnectionId);
                         var vpnConfig = SplitTunnelRewriter.ApplyOpenVPN(Config.VPNConfig, splitTunnel, Config.IsDefaultGateway);
@@ -391,6 +409,7 @@ namespace eduVPN.ViewModels.VPN
                                     {
                                         Engine.SetState(Engine.State.Disconnecting);
                                         Wizard.TryInvoke((Action)(() => Wizard.TaskCount++));
+                                        StopSplitTunnel();
                                     }
                                 }
                                 finally { mgmtClient.Close(); }
@@ -528,11 +547,63 @@ namespace eduVPN.ViewModels.VPN
                 State = state;
             }));
 
+            if (e.State == OpenVPNStateType.Connected && SplitTunnel.Mode == SplitTunnelMode.Apps)
+                StartSplitTunnel(e.Tunnel, e.IPv6Tunnel);
+
             if (e.State == OpenVPNStateType.Reconnecting)
             {
                 IgnoreHoldHint = false;
                 ManagementSession.QueueReleaseHold(SessionAndWindowInProgress.Token);
             }
+        }
+
+        /// <summary>
+        /// Routes the configured applications through the tunnel, unless that is already done for
+        /// these tunnel addresses.
+        /// </summary>
+        /// <param name="ipv4">Tunnel IPv4 address</param>
+        /// <param name="ipv6">Tunnel IPv6 address</param>
+        private void StartSplitTunnel(IPAddress ipv4, IPAddress ipv6)
+        {
+            if (ipv4 == null && ipv6 == null ||
+                SplitTunnelSession != null && Equals(ipv4, SplitTunnelIPv4) && Equals(ipv6, SplitTunnelIPv6))
+                return;
+            try
+            {
+                if (SplitTunnelSession == null)
+                {
+                    SplitTunnelSession = new eduWireGuard.ManagerService.Session();
+                    SplitTunnelSession.Connect("eduWGManager" + Properties.Settings.Default.WireGuardTunnelManagerServiceInstance);
+                }
+                SplitTunnelSession.ActivateSplitTunnel(ipv4, ipv6, SplitTunnel.ParseApps(), SessionAndWindowInProgress.Token);
+                SplitTunnelIPv4 = ipv4;
+                SplitTunnelIPv6 = ipv6;
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex)
+            {
+                StopSplitTunnel();
+                var error = new AggregateException(Resources.Strings.ErrorSplitTunnelApps, ex);
+                Wizard.TryInvoke((Action)(() =>
+                {
+                    State = SessionStatusType.Error;
+                    StateDescription = error.ToString();
+                    Wizard.Error = error;
+                }));
+            }
+        }
+
+        /// <summary>
+        /// Stops routing the configured applications through the tunnel.
+        /// </summary>
+        private void StopSplitTunnel()
+        {
+            if (SplitTunnelSession == null)
+                return;
+            try { SplitTunnelSession.Dispose(); }
+            catch { }
+            SplitTunnelSession = null;
+            SplitTunnelIPv4 = SplitTunnelIPv6 = null;
         }
 
         /// <summary>

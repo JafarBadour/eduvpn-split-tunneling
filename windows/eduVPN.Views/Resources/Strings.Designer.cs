@@ -1126,5 +1126,50 @@ namespace eduVPN.Views.Resources {
                 return ResourceManager.GetString("SettingsPageSplitTunnelManagedHint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only send the apps below through the VPN
+        /// </summary>
+        public static string SettingsPageSplitTunnelModeApps {
+            get {
+                return ResourceManager.GetString("SettingsPageSplitTunnelModeApps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Apps:
+        /// </summary>
+        public static string SettingsPageSplitTunnelAppsLabel {
+            get {
+                return ResourceManager.GetString("SettingsPageSplitTunnelAppsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A_dd app…
+        /// </summary>
+        public static string SettingsPageSplitTunnelAddApp {
+            get {
+                return ResourceManager.GetString("SettingsPageSplitTunnelAddApp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to R_emove
+        /// </summary>
+        public static string SettingsPageSplitTunnelRemoveApp {
+            get {
+                return ResourceManager.GetString("SettingsPageSplitTunnelRemoveApp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All other apps keep using your regular connection. Programs started by these apps use the VPN too. T.
+        /// </summary>
+        public static string SettingsPageSplitTunnelAppsHint {
+            get {
+                return ResourceManager.GetString("SettingsPageSplitTunnelAppsHint", resourceCulture);
+            }
+        }
     }
 }

@@ -96,6 +96,11 @@ namespace eduVPN.ViewModels.VPN
                     result = IPPrefixMath.Subtract(pushed, configured);
                     break;
 
+                case SplitTunnelMode.Apps:
+                    // The peer still has to accept everything the applications send; the tunnel is
+                    // brought up with Table = off instead, so none of this becomes a route.
+                    return pushed;
+
                 default:
                     return pushed;
             }
@@ -132,8 +137,10 @@ namespace eduVPN.ViewModels.VPN
                 return config;
 
             var removeLocalOptions =
-                settings.Mode == SplitTunnelMode.IncludeOnly ? LocalRouteOptions : new string[0];
-            var removeLocalDns = settings.Dns == SplitTunnelDnsMode.System;
+                settings.Mode == SplitTunnelMode.IncludeOnly ? LocalRouteOptions :
+                settings.Mode == SplitTunnelMode.Apps ? LocalRouteOptions.Concat(new[] { "block-outside-dns" }).ToArray() :
+                new string[0];
+            var removeLocalDns = settings.EffectiveDns == SplitTunnelDnsMode.System;
             // Whatever the server used, so the rewrite does not reflow the file.
             var newLine = config.Contains("\r\n") ? "\r\n" : config.Contains("\n") ? "\n" : Environment.NewLine;
 
@@ -240,8 +247,19 @@ namespace eduVPN.ViewModels.VPN
                     foreach (var route in configured)
                         lines.Add(RouteDirective(route, false));
                     break;
+
+                case SplitTunnelMode.Apps:
+                    // The tunnel takes no routes over. The WireGuard tunnel manager service adds a
+                    // low-priority default route to it and binds the configured applications to it.
+                    lines.Add("pull-filter ignore \"redirect-gateway\"");
+                    lines.Add("pull-filter ignore \"redirect-private\"");
+                    lines.Add("pull-filter ignore \"route \"");
+                    lines.Add("pull-filter ignore \"route-ipv6 \"");
+                    // Would block every other application's DNS outside the tunnel.
+                    lines.Add("pull-filter ignore \"block-outside-dns\"");
+                    break;
             }
-            switch (settings.Dns)
+            switch (settings.EffectiveDns)
             {
                 case SplitTunnelDnsMode.System:
                     lines.Add("pull-filter ignore \"dhcp-option DNS\"");

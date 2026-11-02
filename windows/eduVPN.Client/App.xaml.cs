@@ -24,7 +24,9 @@ namespace eduVPN.Client
         [STAThread]
         public static void Main()
         {
-            if (SingleInstance<Views.App>.InitializeAsFirstInstance("org.eduvpn.app"))
+            // Not "org.eduvpn.app": this side-by-side build (see eduVPN.mak) must not hand off to an
+            // official eduVPN client that is already running, or the reverse.
+            if (SingleInstance<Views.App>.InitializeAsFirstInstance("org.eduvpn.app.debug"))
             {
                 try
                 {

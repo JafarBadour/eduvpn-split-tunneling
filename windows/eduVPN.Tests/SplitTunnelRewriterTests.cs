@@ -358,6 +358,75 @@ namespace eduVPN.Tests
         }
 
         [TestMethod()]
+        public void AppsLeavesAllowedIPsUntouched()
+        {
+            // The tunnel is brought up with Table = off instead; the peer must still accept
+            // everything the applications send.
+            var result = SplitTunnelRewriter.Apply(
+                FullTunnelAllowedIPs, Settings(SplitTunnelMode.Apps), true, TunnelPrefixes,
+                new IPPrefix("145.100.1.1/32"));
+            CollectionAssert.AreEqual(new[] { "0.0.0.0/0", "::/0" }, Texts(result));
+        }
+
+        [TestMethod()]
+        public void AppsDirectives()
+        {
+            var directives = SplitTunnelRewriter.Directives(Settings(SplitTunnelMode.Apps, "10.0.0.0/8"), true);
+            CollectionAssert.AreEqual(
+                new[]
+                {
+                    "pull-filter ignore \"redirect-gateway\"",
+                    "pull-filter ignore \"redirect-private\"",
+                    "pull-filter ignore \"route \"",
+                    "pull-filter ignore \"route-ipv6 \"",
+                    "pull-filter ignore \"block-outside-dns\"",
+                    // Whatever the DNS setting says: the system resolver serves every application.
+                    "pull-filter ignore \"dhcp-option DNS\"",
+                },
+                directives);
+        }
+
+        [TestMethod()]
+        public void AppsCommentsOutLocalRoutesAndDns()
+        {
+            var result = SplitTunnelRewriter.ApplyOpenVPN(
+                LocalRoutesOvpn + "block-outside-dns\r\n", Settings(SplitTunnelMode.Apps), true);
+            var lines = result.Split(new[] { "\r\n" }, StringSplitOptions.None);
+            Assert.IsTrue(lines.Contains("# split-tunnel: redirect-gateway def1 ipv6"));
+            Assert.IsTrue(lines.Contains("# split-tunnel: route 10.0.0.0 255.0.0.0"));
+            Assert.IsTrue(lines.Contains("# split-tunnel: route-ipv6 2001:db8::/32"));
+            Assert.IsTrue(lines.Contains("# split-tunnel: dhcp-option DNS 10.43.0.1"));
+            Assert.IsTrue(lines.Contains("# split-tunnel: block-outside-dns"));
+            Assert.IsTrue(lines.Contains("route-gateway 10.43.0.1"));
+            // The route list is ignored in this mode.
+            Assert.IsFalse(lines.Any(l => l.StartsWith("route 10.0.0.0 255.0.0.0 vpn_gateway")));
+        }
+
+        [TestMethod()]
+        public void AppsAreSanitized()
+        {
+            var settings = new SplitTunnelSettings
+            {
+                Mode = SplitTunnelMode.Apps,
+                Apps = new List<string>
+                {
+                    @"C:\Program Files\Mozilla Firefox\firefox.exe",
+                    @"c:\program files\mozilla firefox\FIREFOX.EXE",
+                    @"  D:\Games\game.exe  ",
+                    @"firefox.exe",
+                    @"\\server\share\app.exe",
+                    "",
+                    null,
+                },
+            };
+            CollectionAssert.AreEqual(
+                new[] { @"C:\Program Files\Mozilla Firefox\firefox.exe", @"D:\Games\game.exe" },
+                settings.Sanitized().Apps);
+            Assert.AreEqual(SplitTunnelDnsMode.System, settings.EffectiveDns);
+            Assert.IsTrue(settings.IsActive);
+        }
+
+        [TestMethod()]
         public void ApplyOpenVPNIsPure()
         {
             var settings = Settings(SplitTunnelMode.IncludeOnly, "10.0.0.0/8");

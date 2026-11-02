@@ -256,7 +256,14 @@ namespace eduVPN.ViewModels.VPN
                                 iface.Addresses,
                                 SplitTunnelRewriter.EndpointPrefix(peer.Endpoint?.Host));
                     }
-                    if (splitTunnel.Dns == SplitTunnelDnsMode.System)
+                    if (splitTunnel.Mode == SplitTunnelMode.Apps)
+                    {
+                        // Bring the tunnel up without taking any routes over (this also skips the
+                        // tunnel's block-untunnelled-traffic firewall). The tunnel manager service
+                        // routes the configured applications into it once it is up.
+                        iface.TableOff = true;
+                    }
+                    if (splitTunnel.EffectiveDns == SplitTunnelDnsMode.System)
                     {
                         // The WireGuard tunnel manager service applies DNS interface-wide, so the
                         // only split DNS behaviour we can express here is dropping the pushed
@@ -297,6 +304,19 @@ namespace eduVPN.ViewModels.VPN
                                 }
 
                             Trace.TraceInformation("WireGuard tunnel activated");
+                            if (splitTunnel.Mode == SplitTunnelMode.Apps)
+                            {
+                                try
+                                {
+                                    managerSession.ActivateSplitTunnel(
+                                        tunnelAddress?.Address,
+                                        ipv6TunnelAddress?.Address,
+                                        splitTunnel.ParseApps(),
+                                        SessionAndWindowInProgress.Token);
+                                }
+                                catch (OperationCanceledException) { throw; }
+                                catch (Exception ex) { throw new AggregateException(Resources.Strings.ErrorSplitTunnelApps, ex); }
+                            }
                             Wizard.TryInvoke((Action)(() =>
                             {
                                 TunnelAddress = tunnelAddress;

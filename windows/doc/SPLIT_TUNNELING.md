@@ -29,6 +29,7 @@ group says so, and the new routes become live after reconnecting.
 | Mode | What goes through the VPN |
 | --- | --- |
 | **Off** (default) | Whatever the server configured. |
+| **Only send the apps below** | Only the apps you pick, and the programs they start (x64 only). |
 | **Only send the networks below** | Only the networks you list. |
 | **Send everything except the networks below** | Everything except the networks you list. |
 
@@ -38,6 +39,27 @@ as a `/32` (or `/128`).
 
 A network covering every address (`0.0.0.0/0`, `::/0`) is rejected: it is not a split tunnel, it
 either captures everything or disables the tunnel entirely.
+
+### Only send the apps below
+
+Pick the apps with **Add app…** (any `.exe` on a local drive). The VPN connects as usual but takes
+no routes over, so every other app keeps using the regular connection; the apps you picked have
+their connections bound to the VPN adapter and are blocked from leaving any other way. Connections
+to your local network (printer, router) are left alone.
+
+- **Names are resolved outside the VPN.** Windows resolves names for all apps in one system
+  service, which is not one of your apps, so the pushed DNS servers are never used in this mode and
+  the DNS setting is hidden. The connections themselves go through the VPN.
+- **Only the internet goes through the VPN.** Networks the server pushes beyond the tunnel subnet
+  are not routed, so this mode is meant for full-tunnel profiles.
+- **x64 only.** It needs a kernel driver, and only an x64 build of it is bundled.
+- **Mullvad VPN.** The driver is Mullvad's split tunnel driver (Microsoft-signed, so it loads with
+  Secure Boot on). Mullvad VPN and this client cannot both do per-app split tunneling at once.
+
+How it works is in [`eduSplitTunnel/README.md`](../eduSplitTunnel/README.md): the WireGuard tunnel
+is brought up with `Table = off`, OpenVPN with its routes, `block-outside-dns` and DNS servers
+filtered out, and the WireGuard tunnel manager service (`eduWGSvcHost`, which runs as SYSTEM)
+drives the driver for both protocols.
 
 ### IPv4 and IPv6 are independent
 
@@ -169,12 +191,17 @@ A user-scoped setting `SplitTunnelSettings`, keyed by server base URI:
     <Route Prefix="192.168.0.0/16" />
     <Route Prefix="2001:db8::/32" />
   </Server>
+  <Server Id="https://other.example.org/" SchemaVersion="1" Mode="Apps" Dns="Split"
+          AlwaysIncludeTunnelSubnet="True" PolicyWarningAcknowledged="True">
+    <App Path="C:\Program Files\Mozilla Firefox\firefox.exe" />
+  </Server>
 </SplitTunnelSettingsDictionary>
 ```
 
 A missing entry means *Off*. Entries written by a newer schema version than the client understands
 are ignored rather than guessed at. Invalid routes are dropped on read and on write; the route list
-is capped at 256 entries.
+is capped at 256 entries, the app list at 64. A client that does not know the `Apps` mode reads it
+as *Off*.
 
 ### Pre-seeding through the registry
 
@@ -202,7 +229,7 @@ it.
   when the configuration gives it as a literal address; with a hostname the carve-out is skipped.
   WireGuard and OpenVPN both keep reaching their own server in that case, but a user who excludes
   the endpoint's network explicitly will break the tunnel.
-- **No per-application split tunneling.** Windows has route-based split tunneling only; the
-  Android client has per-app lists.
+- **Per-app split tunneling cannot be pre-seeded through the registry**, and is x64 only. See
+  *Only send the apps below*.
 - **No per-profile settings.** Settings are per server, not per profile within a server.
 - **Enforce + include list weakens the kill switch.** See the matrix above.

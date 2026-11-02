@@ -497,4 +497,19 @@ Was "Testing..." but got a user complaint what this means. GUI doesn't provide e
   <data name="SettingsPageSplitTunnelManagedHint" xml:space="preserve">
     <value>These settings are configured by your organization and cannot be changed here.</value>
   </data>
+  <data name="SettingsPageSplitTunnelModeApps" xml:space="preserve">
+    <value>Only send the apps below through the VPN</value>
+  </data>
+  <data name="SettingsPageSplitTunnelAppsLabel" xml:space="preserve">
+    <value>_Apps:</value>
+  </data>
+  <data name="SettingsPageSplitTunnelAddApp" xml:space="preserve">
+    <value>A_dd app…</value>
+  </data>
+  <data name="SettingsPageSplitTunnelRemoveApp" xml:space="preserve">
+    <value>R_emove</value>
+  </data>
+  <data name="SettingsPageSplitTunnelAppsHint" xml:space="preserve">
+    <value>All other apps keep using your regular connection. Programs started by these apps use the VPN too. The names the apps look up are resolved outside the VPN.</value>
+  </data>
 </root>

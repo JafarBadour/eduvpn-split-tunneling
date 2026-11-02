@@ -5,6 +5,12 @@
     Copyright: 2017-2024 The Commons Conservancy
     SPDX-License-Identifier: GPL-3.0+
 -->
+<?if $(var.ClientInstance) = "eduVPNDebug"?>
+    <!-- Side-by-side build of this tree: see eduVPN.mak. -->
+    <?define NameSuffix=" DEBUG"?>
+<?else?>
+    <?define NameSuffix=""?>
+<?endif?>
 <Wix
     xmlns="http://schemas.microsoft.com/wix/2006/wi"
     xmlns:netfx="http://schemas.microsoft.com/wix/NetFxExtension"
@@ -13,7 +19,7 @@
     <Bundle
         UpgradeCode="$(var.ClientUpgradeCode)"
         Version="$(var.Version)"
-        Name="!(loc.$(var.ClientTarget).Name) $(var.Version)"
+        Name="!(loc.$(var.ClientTarget).Name)$(var.NameSuffix) $(var.Version)"
         Manufacturer="!(loc.ManufacturerName)"
         AboutUrl="$(var.ClientAboutUri)"
         Copyright="!(loc.LegalCopyright)"

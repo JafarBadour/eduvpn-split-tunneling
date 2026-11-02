@@ -7,9 +7,11 @@
 
 using eduEx.Async;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Net;
 using System.Text;
 using System.Threading;
 
@@ -50,15 +52,7 @@ namespace eduWireGuard.ManagerService
         /// <param name="ct">The token to monitor for cancellation requests</param>
         public void Activate(string pipeName, string tunnelName, string tunnelConfig, int timeout = 3000, CancellationToken ct = default)
         {
-            try
-            {
-                // Connect to WireGuard Tunnel Manager service via named pipe.
-                Trace.TraceInformation("Connecting to WireGuard Tunnel Manager service");
-                Stream = new NamedPipeClientStream(".", pipeName);
-                Stream.Connect(timeout);
-                Stream.ReadMode = PipeTransmissionMode.Message;
-            }
-            catch (Exception ex) { throw new AggregateException(string.Format(Resources.Strings.ErrorManagerServiceConnect, pipeName), ex); }
+            Connect(pipeName, timeout);
 
             // Ask WireGuard Tunnel Manager service to activate the tunnel for us.
             Trace.TraceInformation("Triggering tunnel activation");
@@ -84,6 +78,79 @@ namespace eduWireGuard.ManagerService
             }
 
             // Read and analyze status.
+            var status = ReadStatus(ct);
+            if (!status.Success)
+                throw new ManagerServiceException(status.Win32Error, status.Message);
+        }
+
+        /// <summary>
+        /// Connects to WireGuard Tunnel Manager service
+        /// </summary>
+        /// <param name="pipeName">Pipe name to connect to (e.g. "eduWGManager$eduVPN")</param>
+        /// <param name="timeout">The number of milliseconds to wait for the server to respond before the connection times out.</param>
+        public void Connect(string pipeName, int timeout = 3000)
+        {
+            try
+            {
+                // Connect to WireGuard Tunnel Manager service via named pipe.
+                Trace.TraceInformation("Connecting to WireGuard Tunnel Manager service");
+                Stream = new NamedPipeClientStream(".", pipeName);
+                Stream.Connect(timeout);
+                Stream.ReadMode = PipeTransmissionMode.Message;
+            }
+            catch (Exception ex) { throw new AggregateException(string.Format(Resources.Strings.ErrorManagerServiceConnect, pipeName), ex); }
+        }
+
+        /// <summary>
+        /// Sends a command to route only the given applications through the VPN
+        /// </summary>
+        /// <param name="ipv4">IPv4 address of the VPN adapter; <c>null</c> if none</param>
+        /// <param name="ipv6">IPv6 address of the VPN adapter; <c>null</c> if none</param>
+        /// <param name="apps">Full paths of the applications' executables</param>
+        /// <param name="ct">The token to monitor for cancellation requests</param>
+        /// <remarks>The service stops split tunneling when this session disconnects.</remarks>
+        public void ActivateSplitTunnel(IPAddress ipv4, IPAddress ipv6, IEnumerable<string> apps, CancellationToken ct = default)
+        {
+            Trace.TraceInformation("Activating per-app split tunneling");
+            using (var msgStream = new MemoryStream())
+            using (var writer = new BinaryWriter(msgStream))
+            {
+                writer.Write((int)MessageCode.ActivateSplitTunnel);
+                writer.Write(ipv4 != null ? ipv4.GetAddressBytes() : new byte[4]);
+                writer.Write(ipv6 != null ? ipv6.GetAddressBytes() : new byte[16]);
+                using (var appsStream = new MemoryStream())
+                {
+                    foreach (var app in apps)
+                    {
+                        var app8 = Encoding.UTF8.GetBytes(app);
+                        appsStream.Write(app8, 0, app8.Length);
+                        appsStream.WriteByte(0);
+                    }
+                    writer.Write((uint)appsStream.Length);
+                    writer.Write(appsStream.GetBuffer(), 0, (int)appsStream.Length);
+                }
+                Stream.Write(msgStream.GetBuffer(), 0, (int)msgStream.Length, ct);
+            }
+
+            var status = ReadStatus(ct);
+            if (!status.Success)
+                throw new ManagerServiceException(status.Win32Error, status.Message);
+        }
+
+        /// <summary>
+        /// Sends a command to stop per-app split tunneling
+        /// </summary>
+        /// <param name="ct">The token to monitor for cancellation requests</param>
+        public void DeactivateSplitTunnel(CancellationToken ct = default)
+        {
+            Trace.TraceInformation("Deactivating per-app split tunneling");
+            using (var msgStream = new MemoryStream())
+            using (var writer = new BinaryWriter(msgStream))
+            {
+                writer.Write((int)MessageCode.DeactivateSplitTunnel);
+                Stream.Write(msgStream.GetBuffer(), 0, (int)msgStream.Length, ct);
+            }
+
             var status = ReadStatus(ct);
             if (!status.Success)
                 throw new ManagerServiceException(status.Win32Error, status.Message);

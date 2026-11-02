@@ -209,6 +209,20 @@ Build-$(CFG)-$(PLAT) :: \
 	"bin\$(CFG)\$(PLAT)"
 	msbuild.exe "eduVPN.sln" /p:Configuration="$(CFG)" /p:Platform="$(PLAT)" $(MSBUILD_FLAGS)
 
+!IF "$(PLAT)" == "x64"
+# Per-app split tunneling driver: Mullvad's Microsoft-signed build, copied as is. It must never be
+# re-signed, or Windows would no longer load it with Secure Boot on. See eduSplitTunnel/README.md.
+Build \
+Build-$(CFG)-$(PLAT) :: \
+	"bin\$(CFG)\$(PLAT)\mullvad-split-tunnel.sys"
+
+"bin\$(CFG)\$(PLAT)\mullvad-split-tunnel.sys" : "eduSplitTunnel\driver\x64\mullvad-split-tunnel.sys" "bin\$(CFG)\$(PLAT)"
+	copy /y "eduSplitTunnel\driver\x64\mullvad-split-tunnel.sys" $@ > NUL
+
+Clean ::
+	-if exist "bin\$(CFG)\$(PLAT)\mullvad-split-tunnel.sys" del /f /q "bin\$(CFG)\$(PLAT)\mullvad-split-tunnel.sys"
+!ENDIF
+
 !IF "$(CFG)" == "$(SETUP_CFG)"
 SetupSign \
 !ENDIF

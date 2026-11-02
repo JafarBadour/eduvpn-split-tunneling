@@ -32,6 +32,7 @@ namespace eduVPN.Xml
 
         private const string EntryElement = "Server";
         private const string RouteElement = "Route";
+        private const string AppElement = "App";
 
         #endregion
 
@@ -121,6 +122,12 @@ namespace eduVPN.Xml
                             if (route != null)
                                 settings.Routes.Add(route);
                         }
+                        else if (reader.NodeType == XmlNodeType.Element && reader.Name == AppElement)
+                        {
+                            var app = reader["Path"];
+                            if (app != null)
+                                settings.Apps.Add(app);
+                        }
                     }
                 }
                 this[id] = settings;
@@ -147,6 +154,12 @@ namespace eduVPN.Xml
                 {
                     writer.WriteStartElement(RouteElement);
                     writer.WriteAttributeString("Prefix", route);
+                    writer.WriteEndElement();
+                }
+                foreach (var app in settings.Apps)
+                {
+                    writer.WriteStartElement(AppElement);
+                    writer.WriteAttributeString("Path", app);
                     writer.WriteEndElement();
                 }
                 writer.WriteEndElement();

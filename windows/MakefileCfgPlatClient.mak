@@ -8,6 +8,7 @@
 WIX_CANDLE_FLAGS_CFG_PLAT_CLIENT=$(WIX_CANDLE_FLAGS_CFG_PLAT_CLIENT) \
 	-dClientTarget="$(CLIENT_TARGET)" \
 	-dClientTitle="$(CLIENT_TITLE)" \
+	-dClientInstance="$(CLIENT_INSTANCE)" \
 	-dClientUpgradeCode="$(CLIENT_UPGRADE_CODE)" \
 	-dClientAboutUri="$(CLIENT_ABOUT_URI)" \
 	-dClientUrn="$(CLIENT_URN)" \
@@ -50,31 +51,31 @@ Register :: \
 	UnregisterServices \
 	Build-$(CFG)-$(PLAT) \
 	"bin\$(CFG)\$(PLAT)\config"
-	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /ve                   /t REG_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)"             $(REG_FLAGS)
-	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "exe_path"         /t REG_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)\openvpn.exe" $(REG_FLAGS)
-	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "config_dir"       /t REG_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)\config"      $(REG_FLAGS)
-	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "config_ext"       /t REG_SZ /d "ovpn.dpapi"                                $(REG_FLAGS)
-	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "log_dir"          /t REG_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)\config"      $(REG_FLAGS)
-	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "log_append"       /t REG_SZ /d "0"                                         $(REG_FLAGS)
-	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "priority"         /t REG_SZ /d "NORMAL_PRIORITY_CLASS"                     $(REG_FLAGS)
-	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "ovpn_admin_group" /t REG_SZ /d "Users"                                     $(REG_FLAGS)
-	sc.exe create "OpenVPNServiceInteractive$$$(CLIENT_TARGET)" \
-		binpath= "\"$(MAKEDIR)\bin\$(CFG)\$(PLAT)\openvpnserv.exe\" -instance interactive $$$(CLIENT_TARGET)" \
+	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /ve                   /t REG_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)"             $(REG_FLAGS)
+	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "exe_path"         /t REG_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)\openvpn.exe" $(REG_FLAGS)
+	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "config_dir"       /t REG_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)\config"      $(REG_FLAGS)
+	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "config_ext"       /t REG_SZ /d "ovpn.dpapi"                                $(REG_FLAGS)
+	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "log_dir"          /t REG_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)\config"      $(REG_FLAGS)
+	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "log_append"       /t REG_SZ /d "0"                                         $(REG_FLAGS)
+	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "priority"         /t REG_SZ /d "NORMAL_PRIORITY_CLASS"                     $(REG_FLAGS)
+	reg.exe add "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "ovpn_admin_group" /t REG_SZ /d "Users"                                     $(REG_FLAGS)
+	sc.exe create "OpenVPNServiceInteractive$$$(CLIENT_INSTANCE)" \
+		binpath= "\"$(MAKEDIR)\bin\$(CFG)\$(PLAT)\openvpnserv.exe\" -instance interactive $$$(CLIENT_INSTANCE)" \
 		DisplayName= "@$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduVPN.Resources.dll,-$(IDS_CLIENT_PREFIX)5" \
 		type= own \
 		start= auto \
 		depend= "Dhcp"
-	sc.exe description "OpenVPNServiceInteractive$$$(CLIENT_TARGET)" "@$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduVPN.Resources.dll,-$(IDS_CLIENT_PREFIX)6"
-	net.exe start "OpenVPNServiceInteractive$$$(CLIENT_TARGET)"
-	reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Application\eduWGSvcHost$$$(CLIENT_TARGET)" /v "EventMessageFile" /t REG_EXPAND_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduWGSvcHost.exe" $(REG_FLAGS)
-	reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Application\eduWGSvcHost$$$(CLIENT_TARGET)" /v "TypesSupported"   /t REG_DWORD     /d 7                                                $(REG_FLAGS)
-	sc.exe create "eduWGManager$$$(CLIENT_TARGET)" \
-		binpath= "\"$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduWGSvcHost.exe\" $(CLIENT_TARGET) Manager" \
+	sc.exe description "OpenVPNServiceInteractive$$$(CLIENT_INSTANCE)" "@$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduVPN.Resources.dll,-$(IDS_CLIENT_PREFIX)6"
+	net.exe start "OpenVPNServiceInteractive$$$(CLIENT_INSTANCE)"
+	reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Application\eduWGSvcHost$$$(CLIENT_INSTANCE)" /v "EventMessageFile" /t REG_EXPAND_SZ /d "$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduWGSvcHost.exe" $(REG_FLAGS)
+	reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Application\eduWGSvcHost$$$(CLIENT_INSTANCE)" /v "TypesSupported"   /t REG_DWORD     /d 7                                                $(REG_FLAGS)
+	sc.exe create "eduWGManager$$$(CLIENT_INSTANCE)" \
+		binpath= "\"$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduWGSvcHost.exe\" $(CLIENT_INSTANCE) Manager" \
 		DisplayName= "@$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduWGSvcHost.exe,-$(IDS_CLIENT_PREFIX)1" \
 		type= own \
 		start= auto
-	sc.exe description "eduWGManager$$$(CLIENT_TARGET)" "@$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduWGSvcHost.exe,-$(IDS_CLIENT_PREFIX)2"
-	net.exe start "eduWGManager$$$(CLIENT_TARGET)"
+	sc.exe description "eduWGManager$$$(CLIENT_INSTANCE)" "@$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduWGSvcHost.exe,-$(IDS_CLIENT_PREFIX)2"
+	net.exe start "eduWGManager$$$(CLIENT_INSTANCE)"
 	cscript.exe $(CSCRIPT_FLAGS) "bin\MkLnk.wsf" "$(PROGRAMDATA)\Microsoft\Windows\Start Menu\Programs\$(CLIENT_TITLE) Client.lnk" "$(MAKEDIR)\bin\$(CFG)\$(PLAT)\$(CLIENT_TARGET).Client.exe" \
 		/F:"$(MAKEDIR)\bin\$(CFG)\$(PLAT)" \
 		/LN:"@$(MAKEDIR)\bin\$(CFG)\$(PLAT)\eduVPN.Resources.dll,-$(IDS_CLIENT_PREFIX)1" \
@@ -85,21 +86,21 @@ Unregister ::
 
 Unregister :: \
 	UnregisterServices
-	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /ve                   $(REG_FLAGS) > NUL 2>&1
-	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "exe_path"         $(REG_FLAGS) > NUL 2>&1
-	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "config_dir"       $(REG_FLAGS) > NUL 2>&1
-	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "config_ext"       $(REG_FLAGS) > NUL 2>&1
-	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "log_dir"          $(REG_FLAGS) > NUL 2>&1
-	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "log_append"       $(REG_FLAGS) > NUL 2>&1
-	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "priority"         $(REG_FLAGS) > NUL 2>&1
-	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_TARGET)" /v "ovpn_admin_group" $(REG_FLAGS) > NUL 2>&1
-	-reg.exe delete "HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Application\eduWGSvcHost$$$(CLIENT_TARGET)" /va $(REG_FLAGS) > NUL 2>&1
+	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /ve                   $(REG_FLAGS) > NUL 2>&1
+	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "exe_path"         $(REG_FLAGS) > NUL 2>&1
+	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "config_dir"       $(REG_FLAGS) > NUL 2>&1
+	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "config_ext"       $(REG_FLAGS) > NUL 2>&1
+	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "log_dir"          $(REG_FLAGS) > NUL 2>&1
+	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "log_append"       $(REG_FLAGS) > NUL 2>&1
+	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "priority"         $(REG_FLAGS) > NUL 2>&1
+	-reg.exe delete "HKLM\Software\OpenVPN$$$(CLIENT_INSTANCE)" /v "ovpn_admin_group" $(REG_FLAGS) > NUL 2>&1
+	-reg.exe delete "HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Application\eduWGSvcHost$$$(CLIENT_INSTANCE)" /va $(REG_FLAGS) > NUL 2>&1
 
 UnregisterServices ::
-	-net.exe stop "OpenVPNServiceInteractive$$$(CLIENT_TARGET)"  > NUL 2>&1
-	-sc.exe delete "OpenVPNServiceInteractive$$$(CLIENT_TARGET)" > NUL 2>&1
-	-net.exe stop "eduWGManager$$$(CLIENT_TARGET)"  > NUL 2>&1
-	-sc.exe delete "eduWGManager$$$(CLIENT_TARGET)" > NUL 2>&1
+	-net.exe stop "OpenVPNServiceInteractive$$$(CLIENT_INSTANCE)"  > NUL 2>&1
+	-sc.exe delete "OpenVPNServiceInteractive$$$(CLIENT_INSTANCE)" > NUL 2>&1
+	-net.exe stop "eduWGManager$$$(CLIENT_INSTANCE)"  > NUL 2>&1
+	-sc.exe delete "eduWGManager$$$(CLIENT_INSTANCE)" > NUL 2>&1
 !ENDIF
 !ENDIF
 

@@ -39,6 +39,11 @@ namespace eduVPN.Models
         public const int MaxRoutes = 256;
 
         /// <summary>
+        /// Upper bound on the number of applications a user may configure for one server
+        /// </summary>
+        public const int MaxApps = 64;
+
+        /// <summary>
         /// Settings which leave the server configuration alone
         /// </summary>
         public static readonly SplitTunnelSettings Off = new SplitTunnelSettings();
@@ -63,6 +68,12 @@ namespace eduVPN.Models
         public List<string> Routes { get; set; } = new List<string>();
 
         /// <summary>
+        /// Full paths of the executables which use the tunnel in <see cref="SplitTunnelMode.Apps"/>
+        /// mode
+        /// </summary>
+        public List<string> Apps { get; set; } = new List<string>();
+
+        /// <summary>
         /// What to do with the DNS servers the server pushed
         /// </summary>
         public SplitTunnelDnsMode Dns { get; set; } = SplitTunnelDnsMode.Split;
@@ -83,6 +94,14 @@ namespace eduVPN.Models
         /// </summary>
         public bool IsActive => Mode != SplitTunnelMode.Off || Dns == SplitTunnelDnsMode.System;
 
+        /// <summary>
+        /// What to do with the DNS servers the server pushed, given the mode
+        /// </summary>
+        /// <remarks>In <see cref="SplitTunnelMode.Apps"/> mode the system resolver serves every
+        /// application, most of which do not use the tunnel, so the pushed servers are never
+        /// used.</remarks>
+        public SplitTunnelDnsMode EffectiveDns => Mode == SplitTunnelMode.Apps ? SplitTunnelDnsMode.System : Dns;
+
         #endregion
 
         #region Methods
@@ -101,7 +120,35 @@ namespace eduVPN.Models
         }
 
         /// <summary>
-        /// Returns a copy with invalid, duplicate and surplus routes removed.
+        /// Returns the configured applications, dropping entries which are not full paths.
+        /// </summary>
+        /// <returns>Full executable paths, without duplicates</returns>
+        public List<string> ParseApps()
+        {
+            var result = new List<string>();
+            foreach (var app in Apps)
+            {
+                var path = app?.Trim();
+                if (string.IsNullOrEmpty(path) || !IsFullPath(path))
+                    continue;
+                if (!result.Any(p => string.Equals(p, path, System.StringComparison.OrdinalIgnoreCase)))
+                    result.Add(path);
+                if (result.Count >= MaxApps)
+                    break;
+            }
+            return result;
+        }
+
+        private static bool IsFullPath(string path)
+        {
+            // Drive-letter paths only: the split tunnel driver matches native volume paths, which a
+            // network share does not map to.
+            return path.Length > 3 && char.IsLetter(path[0]) && path[1] == ':' && (path[2] == '\\' || path[2] == '/') &&
+                path.IndexOfAny(System.IO.Path.GetInvalidPathChars()) < 0;
+        }
+
+        /// <summary>
+        /// Returns a copy with invalid, duplicate and surplus routes and applications removed.
         /// </summary>
         /// <returns>Sanitized settings</returns>
         public SplitTunnelSettings Sanitized()
@@ -111,6 +158,7 @@ namespace eduVPN.Models
                 SchemaVersion = SchemaVersionCurrent,
                 Mode = Mode,
                 Routes = ParseRoutes().Select(IPPrefixMath.ToCidrString).Distinct().ToList(),
+                Apps = ParseApps(),
                 Dns = Dns,
                 AlwaysIncludeTunnelSubnet = AlwaysIncludeTunnelSubnet,
                 PolicyWarningAcknowledged = PolicyWarningAcknowledged,
@@ -128,6 +176,7 @@ namespace eduVPN.Models
                 SchemaVersion = SchemaVersion,
                 Mode = Mode,
                 Routes = new List<string>(Routes),
+                Apps = new List<string>(Apps),
                 Dns = Dns,
                 AlwaysIncludeTunnelSubnet = AlwaysIncludeTunnelSubnet,
                 PolicyWarningAcknowledged = PolicyWarningAcknowledged,

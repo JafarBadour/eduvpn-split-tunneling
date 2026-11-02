@@ -26,6 +26,17 @@ namespace eduVPN.ViewModels.VPN
         /// Route everything except the configured networks through the tunnel.
         /// </summary>
         Exclude,
+
+        /// <summary>
+        /// Only route the configured applications through the tunnel.
+        /// </summary>
+        /// <remarks>
+        /// The tunnel comes up without taking any routes over, and the WireGuard tunnel manager
+        /// service binds the applications to it with the split tunnel driver. See
+        /// eduSplitTunnel/README.md. Pushed DNS servers are not used: the system resolver is shared by
+        /// all applications.
+        /// </remarks>
+        Apps,
     }
 
     /// <summary>

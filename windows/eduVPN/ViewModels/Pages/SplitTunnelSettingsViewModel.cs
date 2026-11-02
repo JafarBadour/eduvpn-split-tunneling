@@ -10,6 +10,7 @@ using eduVPN.ViewModels.VPN;
 using eduVPN.ViewModels.Windows;
 using Prism.Commands;
 using Prism.Mvvm;
+using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
@@ -75,6 +76,8 @@ namespace eduVPN.ViewModels.Pages
                 Save();
                 RaisePropertyChanged();
                 RaisePropertyChanged(nameof(IsSplitTunnelEnabled));
+                RaisePropertyChanged(nameof(IsRouteMode));
+                RaisePropertyChanged(nameof(IsAppMode));
             }
         }
 
@@ -98,6 +101,37 @@ namespace eduVPN.ViewModels.Pages
         /// Whether the route and DNS editors apply at all
         /// </summary>
         public bool IsSplitTunnelEnabled => _Settings.Mode != SplitTunnelMode.Off;
+
+        /// <summary>
+        /// Whether the mode is driven by the network list
+        /// </summary>
+        public bool IsRouteMode => _Settings.Mode == SplitTunnelMode.IncludeOnly || _Settings.Mode == SplitTunnelMode.Exclude;
+
+        /// <summary>
+        /// Whether the mode is driven by the application list
+        /// </summary>
+        public bool IsAppMode => _Settings.Mode == SplitTunnelMode.Apps;
+
+        /// <summary>
+        /// The applications the user picked, as full executable paths
+        /// </summary>
+        public ObservableCollection<string> Apps { get; } = new ObservableCollection<string>();
+
+        /// <summary>
+        /// The application the user selected in the list
+        /// </summary>
+        public string SelectedApp
+        {
+            get => _SelectedApp;
+            set
+            {
+                if (SetProperty(ref _SelectedApp, value))
+                    _RemoveApp?.RaiseCanExecuteChanged();
+            }
+        }
+
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private string _SelectedApp;
 
         /// <summary>
         /// Whether the settings are dictated by the registry and cannot be changed here
@@ -225,6 +259,8 @@ namespace eduVPN.ViewModels.Pages
                             RaisePropertyChanged(nameof(PolicyWarningPending));
                             RaisePropertyChanged(nameof(Mode));
                             RaisePropertyChanged(nameof(IsSplitTunnelEnabled));
+                            RaisePropertyChanged(nameof(IsRouteMode));
+                            RaisePropertyChanged(nameof(IsAppMode));
                         });
                 return _DeclinePolicyWarning;
             }
@@ -291,6 +327,65 @@ namespace eduVPN.ViewModels.Pages
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private DelegateCommand _RemoveRoute;
 
+        /// <summary>
+        /// Lets the user pick applications and adds them to <see cref="Apps"/>
+        /// </summary>
+        public DelegateCommand AddApp
+        {
+            get
+            {
+                if (_AddApp == null)
+                    _AddApp = new DelegateCommand(
+                        () =>
+                        {
+                            var dialog = new Microsoft.Win32.OpenFileDialog
+                            {
+                                Title = Resources.Strings.SplitTunnelAddAppTitle,
+                                Filter = Resources.Strings.SplitTunnelAddAppFilter + "|*.exe",
+                                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                                Multiselect = true,
+                                DereferenceLinks = true,
+                            };
+                            if (dialog.ShowDialog() != true)
+                                return;
+                            foreach (var path in dialog.FileNames)
+                            {
+                                if (Apps.Count >= SplitTunnelSettings.MaxApps)
+                                    break;
+                                if (!Apps.Any(a => string.Equals(a, path, StringComparison.OrdinalIgnoreCase)))
+                                    Apps.Add(path);
+                            }
+                            Save();
+                        });
+                return _AddApp;
+            }
+        }
+
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private DelegateCommand _AddApp;
+
+        /// <summary>
+        /// Removes <see cref="SelectedApp"/> from <see cref="Apps"/>
+        /// </summary>
+        public DelegateCommand RemoveApp
+        {
+            get
+            {
+                if (_RemoveApp == null)
+                    _RemoveApp = new DelegateCommand(
+                        () =>
+                        {
+                            Apps.Remove(SelectedApp);
+                            Save();
+                        },
+                        () => SelectedApp != null);
+                return _RemoveApp;
+            }
+        }
+
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private DelegateCommand _RemoveApp;
+
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private SplitTunnelSettings _Settings = SplitTunnelSettings.Off.Clone();
 
@@ -339,11 +434,16 @@ namespace eduVPN.ViewModels.Pages
             Routes.Clear();
             foreach (var route in _Settings.Routes)
                 Routes.Add(route);
+            Apps.Clear();
+            foreach (var app in _Settings.Apps)
+                Apps.Add(app);
             RouteError = null;
             PolicyWarningPending = false;
             RaisePropertyChanged(nameof(Mode));
             RaisePropertyChanged(nameof(Dns));
             RaisePropertyChanged(nameof(IsSplitTunnelEnabled));
+            RaisePropertyChanged(nameof(IsRouteMode));
+            RaisePropertyChanged(nameof(IsAppMode));
             RaisePropertyChanged(nameof(IsManaged));
             RaisePropertyChanged(nameof(IsEditable));
             RaisePropertyChanged(nameof(IsDefaultGateway));
@@ -356,6 +456,7 @@ namespace eduVPN.ViewModels.Pages
             if (SelectedServer == null || IsManaged)
                 return;
             _Settings.Routes = Routes.ToList();
+            _Settings.Apps = Apps.ToList();
             Properties.Settings.Default.SplitTunnelSettings.Set(SelectedServer.Id, _Settings);
             RaisePropertyChanged(nameof(NeedsReconnect));
         }

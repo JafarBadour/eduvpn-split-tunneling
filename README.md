@@ -77,7 +77,9 @@ config refreshes. The server keeps pushing its normal full-tunnel configuration;
 rewrites what it hands to the tunnel.
 
 - Route include/exclude lists in CIDR notation, for WireGuard and OpenVPN, on both platforms
-- Per-app lists on Android (bypass or allow)
+- Per-app lists on Android (bypass or allow), and on Windows x64 (only the chosen apps use the
+  VPN), the latter through Mullvad's Microsoft-signed split tunnel driver — see
+  [`windows/eduSplitTunnel/README.md`](windows/eduSplitTunnel/README.md)
 - Matching DNS behaviour
 - Settings UI, versioned per-server persistence, tests, docs
 
@@ -94,7 +96,18 @@ documented per client:
 | `android`: `./gradlew :app:testBasicDebugUnitTest` | 42 tests pass |
 | `android`: `./gradlew :app:compileBasicDebugAndroidTestKotlin` | compiles |
 | `android`: `./gradlew :app:lintBasicDebug` | needs `ics-openvpn`'s C++ submodules and a Go toolchain for `:common` |
-| `windows`: `eduVPN.sln` | Windows-only (MSBuild + WPF); the library and its tests type-check against the .NET Framework 4.8 reference assemblies, and the 39 split tunneling tests pass on .NET 8 |
+| `windows`: `eduVPN.sln` | Builds with VS 2022 Build Tools (x64 Release, no warnings); the 66 tests in `eduVPN.Tests`, `eduEx.Tests` and `eduOpenVPN.Tests` pass |
+| `windows`: `nmake builddeps setup` | Builds the MSI and EXE installers; see the notes below |
+
+The Windows build installs as **eduVPN DEBUG**, side by side with an official eduVPN client: own
+product IDs, install folder and service instance (`$eduVPNDebug`), and no self-updating. See
+[`windows/eduVPN.mak`](windows/eduVPN.mak).
+
+Building the installers needs, besides what
+[`windows/doc/Development.md`](windows/doc/Development.md) lists: the .NET Framework **4.8.1**
+targeting pack and SDK (the projects target 4.8.1), and — when `nmake` is started from a shell
+other than a plain VS command prompt — `WIX` set to the WiX 3.14 folder, `C:\Windows\System32`
+ahead of any GNU `tar` on `PATH`, and `NoDefaultCurrentDirectoryInExePath` unset.
 
 No on-device or against-a-live-server testing has been done.
 

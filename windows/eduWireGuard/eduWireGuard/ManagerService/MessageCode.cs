@@ -17,5 +17,7 @@ namespace eduWireGuard.ManagerService
         DeactivateTunnel,
         GetTunnelConfig,
         TunnelConfig,
+        ActivateSplitTunnel,
+        DeactivateSplitTunnel,
     }
 }

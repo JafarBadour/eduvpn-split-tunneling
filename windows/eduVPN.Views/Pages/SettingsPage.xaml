@@ -209,6 +209,7 @@
                             SelectedValuePath="Tag"
                             SelectedValue="{Binding Mode}">
                             <ComboBoxItem Content="{x:Static res:Strings.SettingsPageSplitTunnelModeOff}" Tag="{x:Static vpn:SplitTunnelMode.Off}"/>
+                            <ComboBoxItem Content="{x:Static res:Strings.SettingsPageSplitTunnelModeApps}" Tag="{x:Static vpn:SplitTunnelMode.Apps}"/>
                             <ComboBoxItem Content="{x:Static res:Strings.SettingsPageSplitTunnelModeIncludeOnly}" Tag="{x:Static vpn:SplitTunnelMode.IncludeOnly}"/>
                             <ComboBoxItem Content="{x:Static res:Strings.SettingsPageSplitTunnelModeExclude}" Tag="{x:Static vpn:SplitTunnelMode.Exclude}"/>
                         </ComboBox>
@@ -246,13 +247,13 @@
                         Margin="0,0,0,5"
                         Text="{x:Static res:Strings.SettingsPageSplitTunnelIPv6Hint}"
                         TextWrapping="Wrap"
-                        Visibility="{Binding IsSplitTunnelEnabled, Converter={StaticResource BooleanVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}"/>
+                        Visibility="{Binding IsRouteMode, Converter={StaticResource BooleanVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}"/>
 
                     <Grid
                         Grid.Row="7"
                         Margin="0,0,0,5"
                         IsEnabled="{Binding IsEditable}"
-                        Visibility="{Binding IsSplitTunnelEnabled, Converter={StaticResource BooleanVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
+                        Visibility="{Binding IsRouteMode, Converter={StaticResource BooleanVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
@@ -305,9 +306,59 @@
                     </Grid>
 
                     <Grid
+                        Grid.Row="7"
+                        Margin="0,0,0,5"
+                        IsEnabled="{Binding IsEditable}"
+                        Visibility="{Binding IsAppMode, Converter={StaticResource BooleanVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                            Grid.ColumnSpan="2"
+                            Target="{Binding ElementName=SplitTunnelApps}"
+                            Content="{x:Static res:Strings.SettingsPageSplitTunnelAppsLabel}"/>
+
+                        <ListBox
+                            x:Name="SplitTunnelApps"
+                            Grid.Row="1"
+                            MinHeight="60"
+                            MaxHeight="160"
+                            ItemsSource="{Binding Apps}"
+                            SelectedItem="{Binding SelectedApp}"/>
+
+                        <StackPanel
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="7,0,0,0"
+                            VerticalAlignment="Top">
+                            <Button
+                                Margin="0,0,0,5"
+                                Command="{Binding AddApp}"
+                                Content="{x:Static res:Strings.SettingsPageSplitTunnelAddApp}"/>
+                            <Button
+                                Command="{Binding RemoveApp}"
+                                Content="{x:Static res:Strings.SettingsPageSplitTunnelRemoveApp}"/>
+                        </StackPanel>
+
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.ColumnSpan="2"
+                            Margin="0,5,0,0"
+                            Text="{x:Static res:Strings.SettingsPageSplitTunnelAppsHint}"
+                            TextWrapping="Wrap"/>
+                    </Grid>
+
+                    <Grid
                         Grid.Row="8"
                         Margin="0,0,0,5"
-                        Visibility="{Binding IsSplitTunnelEnabled, Converter={StaticResource BooleanVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
+                        Visibility="{Binding IsRouteMode, Converter={StaticResource BooleanVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition/>
@@ -334,7 +385,7 @@
                         Margin="0,0,0,5"
                         Text="{x:Static res:Strings.SettingsPageSplitTunnelDnsHint}"
                         TextWrapping="Wrap"
-                        Visibility="{Binding IsSplitTunnelEnabled, Converter={StaticResource BooleanVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}"/>
+                        Visibility="{Binding IsRouteMode, Converter={StaticResource BooleanVisibilityConverter}, FallbackValue={x:Static Visibility.Collapsed}}"/>
 
                     <TextBlock
                         Grid.Row="10"

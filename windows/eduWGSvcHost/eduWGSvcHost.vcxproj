@@ -110,11 +110,13 @@
   <ItemGroup>
     <ClCompile Include="driver.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="splittunnel.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="driver.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="ringlogger.h" />
+    <ClInclude Include="splittunnel.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Resources.rc" />

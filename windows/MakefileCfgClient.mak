@@ -9,6 +9,7 @@
 WIX_CANDLE_FLAGS_CFG_CLIENT=$(WIX_CANDLE_FLAGS_CFG) \
 	-dClientTarget="$(CLIENT_TARGET)" \
 	-dClientTitle="$(CLIENT_TITLE)" \
+	-dClientInstance="$(CLIENT_INSTANCE)" \
 	-dClientUpgradeCode="$(CLIENT_UPGRADE_CODE)" \
 	-dClientAboutUri="$(CLIENT_ABOUT_URI)" \
 	-dClientUrn="$(CLIENT_URN)" \
